@@ -160,6 +160,41 @@ def build():
     add('site/structure/tools','사이트 안내','Tools 구조',BASE+'/tools/',lines([(n,BASE+'/tools/'+g+'/',first('tools/%s/card'%g)) for g,n in TL])+'\n- AI 체험 ('+BASE+'/tools/ai-chat/): Claude에게 사이트 기능과 사용법을 물어봐요.\n- Claude와 연결하기 ('+BASE+'/tools/claude-key/)',T)
     add('site/structure/wiki','사이트 안내','위키 구조',BASE+'/wiki/','위키 주소는 /wiki/#게임이름/글이름 모양이에요. 게임별 묶음: '+', '.join('%s %d개'%(g,n) for g,n in __import__('collections').Counter(p['game'] for p in pages).most_common())+'. 번역본: en, fr, de, es, ja.',T)
 
+    # ---------- 변천사와 버전별 정보 (각 프로그램·사이트의 패치노트. 최신 정보를 맨 위에 표시)
+    def hist(id_,cat,name,url,notes,cap=30000):
+        notes=[n for n in notes if n.get('date') and n.get('title')]
+        if not notes: return
+        notes.sort(key=lambda n:n['date'],reverse=True)   # 날짜 최신순 (같은 날이면 파일 순서)
+        top=notes[0]; ver=top.get('build') or ''
+        out=['[최신] %s%s · %s'%(top['date'],' · '+ver if ver else '',top['title'])]
+        out+=['- '+i for i in top.get('items',[])]
+        out.append('\n## 최근 변경 (자세히)')
+        for n in notes[1:8]:
+            out.append('%s%s · %s'%(n['date'],' · '+n['build'] if n.get('build') else '',n['title']))
+            out+=['- '+i for i in n.get('items',[])]
+        out.append('\n## 전체 변천사 (최신순, 총 %d번)'%len(notes))
+        for n in notes: out.append('%s%s · %s'%(n['date'],' · '+n['build'] if n.get('build') else '',n['title']))
+        tx='\n'.join(out)
+        while len(tx)>cap: tx=tx[:tx.rfind('\n')]
+        add(id_,cat,name+' 변천사와 버전별 정보 (최신: '+(ver or top['date'])+')',url,tx,top['date'])
+    def jnotes(path):
+        try: return json.load(open(H+path,encoding='utf-8')).get('notes',[])
+        except Exception: return []
+    for g,n,path in [('stickseum','Stickseum','games/stickseum/patchnotes.json'),('crownenvoy','Crown Envoy','games/crownenvoy/patchnotes.json'),('beaconfall','Beaconfall','games/beaconfall/patchnotes.json'),('isleport','Isleport','games/isleport/patchnotes.json'),('vowkeep','Vowkeep','games/vowkeep/patchnotes.json'),('gatecrash','Gatecrash','games/gatecrash/play/patchnotes.json')]:
+        hist('history/game/'+g,'게임',n,BASE+'/patchnotes/#'+g,jnotes(path))
+    try:
+        t=open(H+'games/dummyparty/play/index.html',encoding='utf-8').read(); cur=None; dn=[]
+        for m in re.finditer(r'<b>([^<]+)</b>\s*<ul>(.*?)</ul>',t[t.find('<template id="patchnotes">'):],re.S):
+            a=m.group(1).split(' · ')
+            if len(a)<3 or not re.match(r'\d{4}-\d\d-\d\d',a[0]): continue
+            bi=next((x for x in a[1:3] if re.match(r'b\d+',x)),'')
+            dn.append({'date':a[0],'build':bi,'title':a[-1],'items':[re.sub(r'<[^>]+>','',i).strip() for i in re.findall(r'<li>(.*?)</li>',m.group(2),re.S)]})
+        hist('history/game/dummyparty','게임','Dummy Party',BASE+'/patchnotes/#dummyparty',dn)
+    except Exception: pass
+    hist('history/site/games','사이트 안내','Games 사이트',BASE+'/games/',jnotes('games/patchnotes.json'))
+    for t,n in [('site','Tools 사이트'),('python','Fry Code'),('blocks','Fry Blocks'),('sheet','Fry Sheet'),('docs','Fry Docs'),('slides','Fry Slides'),('draw','Fry Draw'),('lab','Fry Lab'),('score','Fry Score'),('video','Fry Video'),('ai','FF777 AI')]:
+        hist('history/tools/'+t,'사이트 안내',n,BASE+'/tools/patchnotes/#'+t,jnotes('tools/patchnotes/%s.json'%t))
+
     return items
 
 BASE='https://frenchfries777.com'
