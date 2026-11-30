@@ -6,6 +6,8 @@
 var LANGS=['ko','en','es','fr','de','ja','zh','pt','ru','tr','it','pl','ar','nw','gk','au','sg','em'], NAMES={ko:'한국어',en:'English',es:'Español',fr:'Français',de:'Deutsch',ja:'日本語',zh:"简体中文",pt:"Português (Brasil)",ru:"Русский",tr:"Türkçe",it:"Italiano",pl:"Polski",ar:"العربية",nw:"Newspeak",gk:"번역기 한국어",au:"Aurebesh",sg:"Standard Galactic",em:"😀💬",gk:"번역기 한국어"};
 /* Gatecrash 는 문서가 생겨서 nowiki 여도 위키에 보여요 */
 var GAMES=(window.FF_REG||[]).filter(function(e){ return !e.hub && (!e.nowiki || e.id==='gatecrash'); }).map(function(e){ return [e.id,e.name]; }).concat([['tools','Tools'],['educations','Educations'],['account','Community & Account'],['hub','Hub']]);   /* 게임은 games/ff-lang.js 의 FF_REG 에서 와요 */
+/* SeumArena 는 FF_REG 에 아직 없어서 여기서 Stickseum 바로 뒤에 넣어요 (FF_REG 에 생기면 중복 없이 그쪽을 써요) */
+if(!GAMES.some(function(g){ return g[0]==='seumarena'; })){ var _si=0; GAMES.forEach(function(g,i){ if(g[0]==='stickseum') _si=i+1; }); GAMES.splice(_si,0,['seumarena','SeumArena']); }
 var U={
  ko:{hub:'허브',sub:'누구나 읽을 수 있는 위키이다.',search:'위키 검색',loading:'불러오는 중…',pages:'글 목록',toc:'목차',newp:'＋ 새 글',
   edit:'✏️ 고치기',hist:'🕘 기록',del:'삭제',delSure:'정말 삭제할까요?',empty:'아직 문서가 없다.',nf:'문서를 찾지 못했다.',edited:'{0} 수정',seed:'처음 쓴 글',
