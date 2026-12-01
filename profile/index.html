@@ -629,7 +629,7 @@ body{background-image:none!important}
   function acct(){ var A=window.FFAuth, box=$('account');
     if(!U){ box.innerHTML='<p style="margin:0 0 12px;color:var(--dim)">로그인하면 닉네임과 비밀번호를 바꿀 수 있어요.</p><button type="button" class="ffa-btn" id="stLogin">🍟 로그인</button>'; $('stLogin').onclick=function(){ A&&A.openLogin(); }; return; }
     box.innerHTML='<div id="stAcct"></div>'; A.openAcct($('stAcct')); }
-  var GL=[['stickseum','Stickseum'],['crownenvoy','Crown Envoy'],['beaconfall','Beaconfall'],['isleport','Isleport'],['tumblecrown','Tumble Crown'],['dummyparty','Dummy Party'],['vowkeep','Vowkeep'],['gatecrash','Gatecrash']];
+  var GL=[['stickseum','Stickseum'],['crownenvoy','Crown Envoy'],['beaconfall','Beaconfall'],['isleport','Isleport'],['tumblecrown','Tumble Crown'],['dummyparty','Dummy Party'],['vowkeep','Vowkeep'],['gatecrash','Gatecrash'],['seumarena','SeumArena']];
   var TNM={newbie:'새내기',traveler:'여행자',explorer:'탐험가',friendly:'다정한 친구',popular:'인기쟁이',writer:'글쟁이',commenter:'댓글러',chatter:'수다쟁이',helper:'도우미',allround:'만능',collector:'수집가',master:'달인',legend:'전설'};
   async function titleOf(uid,card){ try{ var ct=await SB.from('ff_custom_title').select('title').eq('user_id',uid).limit(1); var t=ct&&!ct.error&&ct.data&&ct.data[0]&&ct.data[0].title; if(t) return String(t); }catch(e){} return (card&&TNM[card.title])||''; }
   function me(){ var B=window.FFBorders, box=$('pfMe');
