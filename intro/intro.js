@@ -1,10 +1,8 @@
-/* 첫 방문 소개 영상: 홈에 처음 들어오면 전체 화면으로 한 번만 보여요.
-   - 건너뛰기(Skip)나 영상 끝에서 기억해서 다음부터는 나오지 않아요.
+/* 소개 영상: 홈을 열 때마다 전체 화면으로 보여요.
+   - 건너뛰기(Skip)나 영상이 끝나면 그 방문에서만 닫히고, 다시 열면 또 나와요.
    - 브라우저가 소리 자동 재생을 막으면 무음으로 시작하고 「소리 켜기」 단추를 크게 보여요.
    - 영상이 안 불러와져도 그냥 닫혀서 사이트 사용에는 영향이 없어요. */
 (function () {
-  var KEY = 'ffIntroSeen';
-  try { if (localStorage.getItem(KEY) === '1') return; } catch (e) {}
   try { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
   var body = document.body || document.documentElement;
   var root = document.documentElement;
@@ -39,17 +37,16 @@
   ov.appendChild(snd);
 
   var closed = false;
-  function close(remember) {
+  function close() {
     if (closed) return;
     closed = true;
-    if (remember) { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
     document.removeEventListener('keydown', onKey, true);
     try { v.pause(); } catch (e) {}
     ov.style.opacity = '0';
     root.style.overflow = prevOverflow;
     setTimeout(function () { if (ov.parentNode) ov.parentNode.removeChild(ov); v.removeAttribute('src'); try { v.load(); } catch (e) {} }, 450);
   }
-  function onKey(e) { if (e.key === 'Escape') { e.preventDefault(); close(true); } }
+  function onKey(e) { if (e.key === 'Escape') { e.preventDefault(); close(); } }
   function unmute() {
     v.muted = false;
     v.volume = 1;
@@ -58,11 +55,11 @@
     if (p && p.catch) p.catch(function () {});
   }
 
-  skip.addEventListener('click', function (e) { e.stopPropagation(); close(true); });
+  skip.addEventListener('click', function (e) { e.stopPropagation(); close(); });
   snd.addEventListener('click', function (e) { e.stopPropagation(); unmute(); });
   ov.addEventListener('pointerdown', function (e) { if (e.target === skip || e.target === snd) return; if (v.muted || v.paused) unmute(); });
-  v.addEventListener('ended', function () { close(true); });
-  v.addEventListener('error', function () { close(false); });
+  v.addEventListener('ended', function () { close(); });
+  v.addEventListener('error', function () { close(); });
   document.addEventListener('keydown', onKey, true);
 
   root.style.overflow = 'hidden';
