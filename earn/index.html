@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><style id="ffTap">html,body{touch-action:manipulation}</style>
+<meta name="copyright" content="© 2026 Frenchfries777. CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/)">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Earn Hub Coin - Frenchfries777</title>
+<meta name="description" content="Frenchfries777에서 허브 코인을 버는 곳이에요. 주식 시세표에서 아메시스트 코인(aC)으로 거래해요.">
+<link rel="canonical" href="https://frenchfries777.com/earn/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<script src="https://frenchfries777.com/games/ff-lang.js?v=20261203a"></script>
+<script src="https://frenchfries777.com/games/ff-offline.js?v=20261115a"></script>
+<script src="https://frenchfries777.com/games/ff-auth.js?v=20261203a"></script>
+<script src="https://frenchfries777.com/games/hub.js?v=20261202a"></script>
+<script src="https://frenchfries777.com/games/ff-sidemenu.js?v=20261203a" defer></script>
+<link rel="stylesheet" href="https://frenchfries777.com/ff-themes.css?v=20261126c">
+<style>
+html,body{margin:0;padding:0;background:#000;color:#fff}
+
+--gx:max(16px,env(safe-area-inset-left));--gy:max(16px,env(safe-area-inset-right))}
+.wrap{max-width:1076px;margin:0 auto;padding:0 var(--gy) 80px var(--gx)}
+h1{font-size:26px;margin:18px 0 4px}h2{font-size:18px;margin:28px 0 10px}
+.sub{color:var(--mut);margin:0 0 14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.tab{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);white-space:nowrap;color:var(--mut)}
+.tab.on{background:var(--gold);color:#1a1200;border-color:var(--gold);font-weight:800}
+.tab small{opacity:.8;margin-left:4px;font-size:11px}
+.sum{display:grid;gap:12px;margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.lbl{color:var(--mut);font-size:12px}.big{font-size:26px;font-weight:800;margin:2px 0}
+.gold{color:var(--gold)}
+.bar{height:6px;background:#242838;border-radius:9px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--vio)}
+.lb{list-style:none;margin:6px 0 0;padding:0}.lb li{display:flex;justify-content:space-between;padding:3px 0;color:var(--mut)}.lb li:first-child{color:var(--gold);font-weight:700}
+.grid{display:grid;gap:14px;margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+.m .grid{grid-template-columns:1fr}
+.cd{background:linear-gradient(180deg,var(--card),#0f111a);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.cd .hd{padding:14px 14px 10px;position:relative;background:radial-gradient(120% 120% at 100% 0,var(--c) -80%,transparent 60%)}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:#0008;border:1px solid var(--line);color:var(--mut)}
+.tk{font-size:22px;font-weight:800;margin:6px 0 0}.ds{color:var(--mut);font-size:12.5px;margin:2px 0 0;min-height:36px}
+.pr{display:flex;align-items:baseline;gap:10px;padding:0 14px}
+.pr b{font-size:28px}.chg{font-weight:700}.up{color:var(--up)}.dn{color:var(--dn)}
+.fc{padding:4px 14px 10px;display:grid;gap:7px}
+.fc div{display:grid;grid-template-columns:96px 1fr 30px;gap:8px;align-items:center;font-size:12px;color:var(--mut)}
+.fc .bar{margin:0}.fc .bar i{background:var(--c)}
+.hold{padding:8px 14px;border-top:1px solid var(--line);color:var(--mut);font-size:12.5px;display:flex;justify-content:space-between}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 14px 14px}
+.act button{border:0;border-radius:10px;padding:10px 4px;font-weight:800}
+.bu{background:var(--up);color:#fff}.se{background:var(--dn);color:#fff}.sh{background:#2b2f44;color:var(--vio);border:1px solid var(--vio)!important}
+.dim{opacity:.45;pointer-events:none}
+.ex{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.ex .box h3{margin:0 0 6px;font-size:15px;color:var(--gold)}.ex p{margin:0;color:var(--mut)}
+.shd{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:9}.shd.on{display:flex}
+.sheet{width:100%;max-width:440px;background:var(--bg2);border:1px solid var(--line);border-radius:18px 18px 0 0;padding:18px var(--gy) 24px var(--gx)}
+.pc .shd{align-items:center}.pc .sheet{border-radius:18px}
+.sheet h3{margin:0 0 4px}.qt{display:flex;align-items:center;gap:10px;margin:12px 0}
+.qt button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:18px}
+.qt span{flex:1;text-align:center;font-size:22px;font-weight:800}
+.row{display:flex;justify-content:space-between;color:var(--mut);padding:2px 0}
+.go{width:100%;margin-top:12px;border:0;border-radius:12px;padding:12px;font-weight:800;color:#fff}
+.cx{width:100%;margin-top:8px;background:none;border:0;color:var(--mut);padding:8px}
+.toast{font-family:"Noto Sans KR",system-ui,sans-serif;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ok);color:#06230f;font-weight:800;padding:10px 16px;border-radius:99px;display:none;z-index:10;max-width:90vw}
+.pc .wrap{padding-top:6px}
+@media (max-width: 1500px) {
+}
+@media (max-width: 760px) {
+}
+@media (max-width: 520px) {
+}
+.xx { margin-left: 8px; }
+
+
+.pg{display:grid;gap:16px;margin-top:14px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.m .pg{grid-template-columns:1fr}
+.gc{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.gc.rec{border-style:dashed}
+.art{height:150px;display:flex;align-items:center;justify-content:center;font-size:64px;position:relative;background:radial-gradient(90% 120% at 50% 0,var(--c),transparent 75%),#0b0c12}
+.art .bd{position:absolute;left:12px;top:12px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:#000a;border:1px solid var(--line)}
+.gb{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.gb h3{margin:0;font:600 22px Oswald,"Noto Sans KR",sans-serif;letter-spacing:.02em}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips span{font-size:11.5px;padding:2px 9px;border-radius:99px;background:#1b1e2b;color:var(--mut)}
+.gb p{margin:0;color:var(--mut);font-size:13px;flex:1}
+.pl{border:0;border-radius:12px;padding:11px;font-weight:800;color:#1a1200;background:var(--gold)}
+.pl.g{background:#22263a;color:var(--mut)}
+.pl.o{background:#2b2f44;color:var(--tx)}
+.back{background:none;border:0;color:var(--mut);padding:6px 0;margin-top:10px}
+.tb2{margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.rw{display:grid;grid-template-columns:2.2fr 1fr .9fr 1.3fr 2fr .9fr 1.1fr;gap:10px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}
+.rw.h{border-top:0;background:#0d0f16;color:var(--mut);font-size:12px;padding:9px 14px}
+.nm b{display:block;font-size:15px}.nm small{color:var(--mut);font-size:11.5px}
+.nm .t{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:5px;background:var(--c);color:#111;font-weight:800;margin-right:6px}
+.rw svg{width:100%;height:34px}
+.fm{display:grid;gap:3px;font-size:11px;color:var(--mut)}
+.fm div{display:grid;grid-template-columns:54px 1fr;gap:6px;align-items:center}.fm .bar{margin:0;height:5px}.fm .bar i{background:var(--c)}
+.tr{display:flex;gap:6px}.tr button{flex:1;border:0;border-radius:8px;padding:8px 0;font-weight:800;color:#fff}
+.px{font-size:17px;font-weight:800}
+.m .rw.h{display:none}
+.m .rw{grid-template-columns:1fr 1fr;grid-template-areas:"n n" "p c" "s s" "f f" "o t"}
+.m .rw .a-n{grid-area:n}.m .rw .a-p{grid-area:p}.m .rw .a-c{grid-area:c;text-align:right}.m .rw .a-s{grid-area:s}.m .rw .a-f{grid-area:f}.m .rw .a-o{grid-area:o}.m .rw .a-t{grid-area:t}
+@media(max-width:820px){.pc .rw.h{display:none}.pc .rw{grid-template-columns:1fr 1fr;grid-template-areas:"n n" "p c" "s s" "f f" "o t"}.pc .rw .a-n{grid-area:n}.pc .rw .a-p{grid-area:p}.pc .rw .a-c{grid-area:c;text-align:right}.pc .rw .a-s{grid-area:s}.pc .rw .a-f{grid-area:f}.pc .rw .a-o{grid-area:o}.pc .rw .a-t{grid-area:t}}
+.games { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; padding-bottom: 20px; }
+.game { position: relative; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--line); background: var(--panel); transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s; }
+.game:hover { transform: translateY(-4px); }
+.shot { position: relative; aspect-ratio: 16 / 9; overflow: hidden; display: block; }
+.shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s; }
+.game:hover .shot img { transform: scale(1.045); }
+.shot::after { content: ""; position: absolute; inset: 0px; background: linear-gradient(180deg,transparent 45%,var(--card) 100%); }
+.badge { position: absolute; top: 14px; left: 14px; z-index: 1; font-size: 12.5px; font-weight: 700; padding: 4px 11px; border-radius: 99px; backdrop-filter: blur(6px); }
+.body { padding: 4px 26px 26px; margin-top: -34px; position: relative; z-index: 1; display: flex; flex-direction: column; flex: 1 1 0%; }
+.game h2 { margin: 0px; line-height: 1.05; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0px 0px; }
+.tags span { font-size: 13px; font-weight: 500; padding: 3px 10px; border-radius: 99px; }
+.desc { margin: 14px 0px 0px; font-size: 15.5px; flex: 1 1 0%; }
+.desc ul { margin: 10px 0px 0px; padding-left: 18px; }
+.desc li { margin: 3px 0px; }
+.acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.play { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 10px; font-weight: 700; font-size: 17px; text-decoration: none; transition: filter 0.12s, transform 0.12s; }
+.play:hover { filter: brightness(1.1); }
+.play:active { transform: scale(0.98); }
+.play svg { width: 18px; height: 18px; }
+.st { --card: #0e121b; background: rgb(14, 18, 27); border-color: rgb(35, 44, 61); }
+.st:hover { border-color: rgb(255, 77, 94); box-shadow: rgba(255, 77, 94, 0.16) 0px 18px 50px; }
+.st .badge { background: rgba(255, 77, 94, 0.9); color: rgb(255, 255, 255); }
+.st h2 { font-family: Oswald, sans-serif; font-weight: 700; font-size: 40px; letter-spacing: 0.03em; text-transform: uppercase; }
+.st h2 b { color: rgb(255, 77, 94); }
+.st .tags span { background: rgba(63, 224, 197, 0.1); color: rgb(63, 224, 197); border: 1px solid rgba(63, 224, 197, 0.25); }
+.st .desc { color: rgb(163, 172, 189); }
+.st .desc li::marker { color: rgb(255, 77, 94); }
+.st .play { background: rgb(63, 224, 197); color: rgb(7, 32, 27); }
+.st .sub { color: rgb(232, 234, 240); border-color: rgb(35, 44, 61); background: rgb(23, 31, 46); }
+.st .sub:hover { border-color: rgb(63, 224, 197); }
+.ce .badge { background: rgba(212, 175, 79, 0.92); color: rgb(28, 20, 5); }
+.ce .tags span { background: rgba(212, 175, 79, 0.1); color: rgb(242, 220, 148); border: 1px solid rgba(212, 175, 79, 0.3); }
+.ce .desc { color: rgb(169, 181, 200); }
+.ce .desc li::marker { color: rgb(212, 175, 79); }
+.ce .play { background: rgb(31, 74, 165); color: rgb(255, 246, 212); border: 1.5px solid rgb(212, 175, 79); }
+.ce .play:hover { background: rgb(42, 92, 196); filter: none; }
+.bf .badge { background: rgba(215, 241, 154, 0.92); color: rgb(29, 42, 9); }
+.bf .tags span { background: rgba(242, 199, 90, 0.1); color: rgb(243, 228, 176); border: 1px solid rgba(242, 199, 90, 0.3); }
+.bf .desc { color: rgb(211, 191, 148); }
+.bf .desc li::marker { color: rgb(215, 241, 154); }
+.bf .play { background: rgb(243, 228, 176); color: rgb(42, 31, 12); border-radius: 4px; box-shadow: rgb(205, 184, 124) 0px 4px 0px; }
+.bf .play:hover { filter: brightness(1.05); }
+.bf .play:active { transform: translateY(3px); box-shadow: rgb(205, 184, 124) 0px 1px 0px; }
+.ip .badge { background: rgba(242, 199, 90, 0.92); color: rgb(42, 31, 12); }
+.ip .tags span { background: rgba(242, 199, 90, 0.1); color: rgb(243, 228, 176); border: 1px solid rgba(242, 199, 90, 0.3); }
+.ip .desc { color: rgb(185, 198, 224); }
+.ip .desc li::marker { color: rgb(242, 199, 90); }
+.ip .play { background: rgb(242, 199, 90); color: rgb(42, 31, 12); border-radius: 4px; box-shadow: rgb(184, 138, 42) 0px 4px 0px; }
+.ip .play:hover { filter: brightness(1.05); }
+.ip .play:active { transform: translateY(3px); box-shadow: rgb(184, 138, 42) 0px 1px 0px; }
+.game .tags span.acc { background: rgba(255, 196, 61, 0.12); color: rgb(255, 211, 107); border: 1px solid rgba(255, 196, 61, 0.35); font-weight: 700; }
+.tags span.acc i { font-style: normal; margin-right: 4px; }
+@media (max-width: 520px) {
+  .bf h2, .ip h2 { font-size: 22px; }
+  .body { padding: 4px 18px 20px; }
+  .st h2, .ce h2 { font-size: 36px; }
+  .play { flex: 1 1 0%; justify-content: center; }
+}
+.st .rate { color: rgb(232, 234, 240); border-color: rgb(35, 44, 61); background: rgb(23, 31, 46); }
+.game:hover { box-shadow: rgba(255, 170, 60, 0.28) 0px 20px 46px -14px; }
+.game.st { --gc: 255,90,95; }
+.game.ce { --gc: 232,194,90; }
+.game.bf { --gc: 90,200,120; }
+.game.ip { --gc: 56,182,255; }
+.game { --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 30%; }
+.game.rv { opacity: 0; transform: translateY(34px); }
+.game.rv.in { opacity: 1; transform: none; transition: opacity 0.7s, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.game.in.tilt:hover { transform: perspective(1000px) translateY(-6px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform 0.12s ease-out, box-shadow 0.2s, border-color 0.2s; }
+.game:hover { border-color: rgba(var(--gc),.55); box-shadow: 0 24px 54px -16px rgba(var(--gc),.42); }
+.game::after { content: ""; position: absolute; inset: 0px; z-index: 2; pointer-events: none; opacity: 0; transition: opacity 0.25s; background: radial-gradient(420px circle at var(--mx) var(--my), rgba(var(--gc),.16), transparent 62%); }
+.game:hover::after { opacity: 1; }
+.game:hover .shot img { transform: scale(1.09); }
+@media (prefers-reduced-motion: reduce) {
+  .game.rv { opacity: 1; transform: none; }
+  .game.in.tilt:hover { transform: translateY(-4px); }
+}
+.st { --ac: linear-gradient(90deg,#ff4d5e,#3fe0c5); }
+.game::before { content: ""; position: absolute; left: 0px; right: 0px; top: 0px; height: 4px; z-index: 3; background: var(--ac); }
+.games { gap: var(--gap); }
+.games { grid-template-columns: repeat(3, minmax(0px, 1fr)) !important; }
+.game.vk { --card: #1d130b; background: rgb(29, 19, 11); border-color: rgb(74, 47, 23); --ac: linear-gradient(90deg,#ff9a3d,#ff9a3d); --gc: 255,154,61; }
+.vk .badge { background: rgba(255, 154, 61, 0.92); color: rgb(16, 16, 10); }
+.vk .tags span { background: rgba(255, 154, 61, 0.09); color: rgb(255, 217, 176); border: 1px solid rgba(255, 154, 61, 0.3); }
+.vk .desc { color: rgb(200, 178, 154); }
+.vk .desc li::marker { color: rgb(255, 154, 61); }
+.vk .play { background: rgb(255, 154, 61); color: rgb(16, 16, 10); }
+.game.tcw { --card: #1d0e0c; background: rgb(29, 14, 12); border-color: rgb(77, 33, 29); --ac: linear-gradient(90deg,#ff5a3d,#ff5a3d); --gc: 255,90,61; }
+.tcw .badge { background: rgba(255, 90, 61, 0.92); color: rgb(255, 255, 255); }
+.tcw .tags span { background: rgba(255, 90, 61, 0.09); color: rgb(255, 208, 196); border: 1px solid rgba(255, 90, 61, 0.3); }
+.tcw .desc { color: rgb(201, 169, 162); }
+.tcw .desc li::marker { color: rgb(255, 90, 61); }
+.tcw .play { background: rgb(255, 90, 61); color: rgb(255, 255, 255); }
+.game.dpw { --card: #1c0c18; background: rgb(28, 12, 24); border-color: rgb(74, 29, 66); --ac: linear-gradient(90deg,#ff5fc0,#ff5fc0); --gc: 255,95,192; }
+.dpw .badge { background: rgba(255, 95, 192, 0.92); color: rgb(42, 10, 32); }
+.dpw .tags span { background: rgba(255, 95, 192, 0.09); color: rgb(255, 208, 238); border: 1px solid rgba(255, 95, 192, 0.3); }
+.dpw .desc { color: rgb(201, 165, 186); }
+.dpw .desc li::marker { color: rgb(255, 95, 192); }
+.dpw .play { background: rgb(255, 95, 192); color: rgb(42, 10, 32); }
+.game.saw { --card: #17123a; background: rgb(23, 18, 58); border-color: rgb(58, 47, 120); --ac: linear-gradient(90deg,#6d4dff,#ff4d61); --gc: 109,77,255; }
+.saw .badge { background: rgb(109, 77, 255); color: rgb(255, 255, 255); }
+.saw .tags span { background: rgba(167, 139, 250, 0.14); color: rgb(203, 188, 255); border: 1px solid rgba(167, 139, 250, 0.4); }
+.saw .desc { color: rgb(170, 163, 204); }
+.saw .desc li::marker { color: rgb(255, 77, 97); }
+.saw .play { background: linear-gradient(90deg, rgb(109, 77, 255), rgb(255, 77, 97)); color: rgb(255, 255, 255); }
+.game.gcw { --card: #0b1420; background: rgb(11, 20, 32); border-color: rgb(29, 58, 92); --ac: linear-gradient(90deg,#3d9bff,#3d9bff); --gc: 61,155,255; }
+.gcw .badge { background: rgba(61, 155, 255, 0.92); color: rgb(4, 16, 31); }
+.gcw .tags span { background: rgba(61, 155, 255, 0.09); color: rgb(207, 228, 255); border: 1px solid rgba(61, 155, 255, 0.3); }
+.gcw .desc { color: rgb(163, 179, 200); }
+.gcw .desc li::marker { color: rgb(61, 155, 255); }
+.gcw .play { background: rgb(61, 155, 255); color: rgb(4, 16, 31); }
+.ce{--card:#0f1b31;background:#0f1b31;border-color:#2a3f68}.ce:hover{border-color:#d4af4f;box-shadow:0 18px 50px rgba(212,175,79,.16)}
+.ce h2{font-weight:900;font-size:40px;letter-spacing:-.02em;color:#f6ebc6;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.bf{--card:#2e1e0f;background:#2e1e0f;border-color:#8a6238}.bf:hover{border-color:#f2c75a;box-shadow:0 18px 50px rgba(242,199,90,.16)}
+.bf h2{font-family:'Press Start 2P',monospace;font-weight:400;font-size:28px;letter-spacing:.02em;color:#f2c75a;text-shadow:3px 3px 0 #5a3610;line-height:1.25}
+.ip{--card:#13203a;background:#13203a;border-color:#3a5c93}.ip:hover{border-color:#f2c75a;box-shadow:0 18px 50px rgba(242,199,90,.16)}
+.ip h2{font-family:'Press Start 2P',monospace;font-weight:400;font-size:28px;letter-spacing:.02em;color:#f2c75a;text-shadow:3px 3px 0 #6b4318;line-height:1.25}
+.art2{width:100%;height:100%;display:grid;place-items:center;font-size:76px}
+.game .play.dis{filter:grayscale(.7);opacity:.55;pointer-events:none}
+.games{padding-top:14px;gap:22px!important}.shot,.shot:hover{text-decoration:none}
+.game{--card:#0e121b}
+
+.ffe{max-width:1076px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left)) 80px;color:#fff;font-family:"Noto Sans KR",system-ui,sans-serif}
+.ffe *{box-sizing:border-box}
+.ffe button{font:inherit;color:inherit;cursor:pointer}
+.ffe h1{font-size:26px;margin:18px 0 4px}.ffe h2{font-size:18px;margin:28px 0 10px}
+.ffe .sub{color:#9a9a9a;margin:0 0 14px}
+.rw svg.sk{width:100%;height:34px}
+:root{--bg:#000;--card:#0e121b;--mut:#9a9a9a;--tx:#fff;--line:#262626;--gold:#ffd54a;--up:#ff5a5f;--dn:#4da3ff;--vio:#a78bfa}
+.toast{font-family:"Noto Sans KR",system-ui,sans-serif;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#3ddc97;color:#06230f;font-weight:800;padding:10px 16px;border-radius:99px;display:none;z-index:2147483000;max-width:90vw}
+.toast.err{background:#ff5a5f;color:#fff}
+.ffe .box{background:#10131b;border:1px solid #262626;border-radius:14px;padding:14px}
+
+@media(max-width:820px){.rw.h{display:none}.rw{grid-template-columns:1fr 1fr;grid-template-areas:"n n" "p c" "s s" "f f" "o t"}.rw .a-n{grid-area:n}.rw .a-p{grid-area:p}.rw .a-c{grid-area:c;text-align:right}.rw .a-s{grid-area:s}.rw .a-f{grid-area:f}.rw .a-o{grid-area:o}.rw .a-t{grid-area:t}.games{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-fftop data-root="https://frenchfries777.com/games/">
+<div class="ffe">
+<div id="v1">
+<h1>🪙 Earn Hub Coin</h1>
+<p class="sub">허브 코인을 버는 프로그램 목록입니다.</p>
+<section class="games">
+<article class="game st"><a class="shot" href="#stock"><span class="badge">NEW</span><div class="art2" style="background:radial-gradient(90% 120% at 50% 20%,#7a2f38,#0e121b 80%)">📈</div></a><div class="body"><h2>Stock<b>s</b></h2><div class="tags"><span>회사 9곳</span><span>실시간</span><span>매주 초기화</span></div><div class="desc">아메시스트 코인(aC)으로 사이트 회사 주식을 사고팝니다. 일요일 1등은 허브 코인 50개.<ul><li>사는 사람, 업데이트 수, 머문 시간이 가격을 움직여요</li><li>가진 게 없을 때 매도하면 공매, 자산의 30%까지</li><li>매주 월요일 00:00 10,000 aC로 초기화</li></ul></div><div class="acts"><a class="play" href="#stock"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"></path></svg>들어가기</a></div></div></article>
+</section>
+</div>
+<div id="v2" style="display:none">
+<h1>📈 주식</h1>
+<p class="sub">시작가는 모두 100 aC. 거래, 업데이트 수, 머문 시간이 가격을 움직입니다.</p>
+<div class="sum">
+<div class="box"><div class="lbl">내 자산 (아메시스트 코인)</div><div class="big gold" id="tot">—</div><div class="lbl" id="brk">로그인하면 10,000 aC로 시작해요</div></div>
+<div class="box"><div class="lbl">초기화까지 (월요일 00:00 KST)</div><div class="big" id="cd">—</div></div>
+<div class="box"><div class="lbl">🏆 일요일 1등 = 허브 코인 50개</div><ul class="lb" id="top"></ul></div>
+</div>
+<div class="tb2" id="grid"></div>
+<h2>알아두기</h2>
+<div class="ex">
+<div class="box"><h3>공매도란?</h3><p>따로 버튼은 없습니다. 가진 주식이 없을 때 매도하면 그게 공매(먼저 팔기)이고, 나중에 매수하면 갚는 것입니다. 내려가면 이익, 올라가면 손해이고, 공매는 자산의 30%까지입니다.</p></div>
+<div class="box"><h3>가격은 어떻게 움직이나요</h3><p>매수는 올리고 매도는 내립니다. 사이트 회사는 어제보다 업데이트가 많으면 자정에 한 번 오르고 적으면 한 번 내립니다. 머문 시간도 올립니다. Chat·Patatas·Taloric은 머문 시간만 봅니다.</p></div>
+<div class="box"><h3>잠수 방지</h3><p>입력(클릭·키보드)이 있을 때만 시간이 쌓이고, 한 사람당 하루 최대 1시간까지만 인정합니다.</p></div>
+<div class="box"><h3>매주 초기화</h3><p>매주 월요일 00:00(KST)에 모두 10,000 aC로 시작합니다. 지난주에 aC가 가장 많은 사람이 허브 코인 50개를 받습니다.</p></div>
+</div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},st=null,sb=null,busy=false,poll=null;
+function fmt(n){return Math.round(+n).toLocaleString('ko-KR')}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var COL={ff777:'#ffc93c',games:'#ff5a5f',educations:'#3ddc97',tools:'#4da3ff',prototypes:'#f97316',dumbduck:'#facc15',chat:'#22d3ee',patatas:'#fb7185',taloric:'#a78bfa'};
+var DESC={ff777:'games+educations+tools+prototypes 전체',games:'게임 사이트',educations:'교육 프로그램',tools:'도구 모음',prototypes:'프로토타입 사이트',dumbduck:'AI 학습 사이트',chat:'채팅 사이트 · 머문 시간',patatas:'Patatas · 머문 시간',taloric:'Taloric · 머문 시간'};
+function toast(t,err){var e=$('toast');e.textContent=t;e.className='toast'+(err?' err':'');e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display='none'},1700)}
+function spark(h,c){h=(h||[]).slice(-40);if(h.length<2)return '';var mn=Math.min.apply(0,h),mx=Math.max.apply(0,h),d=mx-mn||1;
+return '<svg class="sk" viewBox="0 0 300 34" preserveAspectRatio="none"><polyline fill="none" stroke="'+c+'" stroke-width="2" points="'+h.map(function(v,i){return (i*300/(h.length-1)).toFixed(1)+','+(31-(v-mn)/d*28).toFixed(1)}).join(' ')+'"/></svg>'}
+function draw(){if(!st)return;var me=st.me,pos=me&&me.pos||{};
+$('tot').textContent=me?fmt(me.total)+' aC':'—';
+$('brk').textContent=me?('현금 '+fmt(me.cash)+' · 주식 '+fmt(me.stocks)+' · 공매 '+fmt(me.shorts)):'로그인하면 10,000 aC로 시작해요';
+$('top').innerHTML=(st.top||[]).map(function(t,i){return '<li><span>'+(i+1)+'. '+esc(t.name)+'</span><span>'+fmt(t.total)+' aC</span></li>'}).join('')||'<li><span>아직 없어요</span><span></span></li>';
+var HD='<div class="rw h"><span>회사</span><span>현재가</span><span>등락</span><span>추이</span><span>움직이는 것</span><span>보유</span><span>거래</span></div>';
+$('grid').innerHTML=HD+st.co.map(function(c){var ch=(c.price-c.open)/c.open*100,cl=ch>=0?'up':'dn',s=pos[c.id]||0,col=COL[c.id]||'#ffc93c';
+return '<div class="rw" style="--c:'+col+'"><div class="a-n nm"><b><span class="t">'+esc(c.id.toUpperCase())+'</span>'+esc(c.name)+'</b><small>'+esc(DESC[c.id]||'')+'</small></div>'+
+'<div class="a-p px">'+(+c.price).toFixed(1)+' <small>aC</small></div><div class="a-c chg '+cl+'">'+(ch>=0?'▲ ':'▼ ')+Math.abs(ch).toFixed(1)+'%</div><div class="a-s">'+spark(c.hist,col)+'</div>'+
+'<div class="a-f fm">'+(c.grp==='stay'?'머문 시간':'거래 · 업데이트 · 머문 시간')+'</div>'+
+'<div class="a-o">'+(s<0?'공매 '+(-s)+'주':'보유 '+s+'주')+'</div>'+
+'<div class="a-t tr"><button class="bu" data-c="'+esc(c.id)+'" data-a="buy">매수</button><button class="se" data-c="'+esc(c.id)+'" data-a="sell">매도</button></div></div>'}).join('')}
+async function load(){try{if(!sb)sb=await FFAuth.ready;if(!sb)return;var r=await sb.rpc('ff_stock_state');if(r.error){if(!st)$('grid').innerHTML='<div class="rw"><span>주식이 아직 준비 중이에요.</span></div>';return}st=r.data;draw()}catch(e){}}
+$('grid').addEventListener('click',async function(e){var b=e.target.closest('button[data-c]');if(!b||busy)return;
+if(!(window.FFAuth&&FFAuth.user&&FFAuth.user())){toast('로그인하면 거래할 수 있어요',1);try{FFAuth.openLogin()}catch(x){}return}
+busy=true;try{var r=await sb.rpc('ff_stock_trade',{p_co:b.dataset.c,p_side:b.dataset.a});
+if(r.error){var m=r.error.message||'';toast(/cash/.test(m)?'현금이 부족합니다':/short limit/.test(m)?'공매는 자산의 30%까지입니다':'거래할 수 없어요',1)}else{st=r.data;draw();var c=st.co.filter(function(x){return x.id===b.dataset.c})[0];toast(c.name+' 1주 '+(b.dataset.a==='buy'?'매수':'매도')+' '+(+c.price).toFixed(1)+' aC')}}catch(x){toast('거래할 수 없어요',1)}busy=false});
+function cd(){var n=new Date(),k=new Date(n.getTime()+9*36e5),d=(8-k.getUTCDay())%7||7,end=Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate()+d)-k.getTime();
+$('cd').textContent=Math.floor(end/864e5)+'일 '+Math.floor(end%864e5/36e5)+'시간 '+Math.floor(end%36e5/6e4)+'분'}cd();setInterval(cd,30000);
+function route(){var s=location.hash==='#stock';$('v1').style.display=s?'none':'';$('v2').style.display=s?'':'none';clearInterval(poll);if(s){load();poll=setInterval(function(){if(!document.hidden)load()},5000)}}
+addEventListener('hashchange',route);route();
+if(window.FFAuth&&FFAuth.onChange)FFAuth.onChange(function(){if(location.hash==='#stock')load()});
+})();
+</script>
+</body>
+</html>
