@@ -12,11 +12,11 @@
   var ov = document.createElement('div');
   ov.id = 'ffIntro';
   ov.setAttribute('role', 'dialog');
-  ov.setAttribute('aria-label', ko ? 'Taloric 소개 영상' : 'Taloric intro video');
+  ov.setAttribute('aria-label', ko ? '소개 영상' : 'Intro video');
   ov.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:#000;opacity:1;transition:opacity .4s';
 
   var v = document.createElement('video');
-  v.src = '/intro/taloric-promo.mp4';
+  v.src = '/intro/intro-video.mp4';
   v.setAttribute('playsinline', '');
   v.playsInline = true;
   v.preload = 'auto';
