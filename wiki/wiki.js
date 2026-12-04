@@ -3,7 +3,7 @@
    번역은 tr/<언어>.json 에 있어요: { "게임/slug": { h: 원문 해시, t: 제목, b: 본문 } }.
    원문이 고쳐져서 해시가 달라지면 번역 대신 한국어 원문을 보여 줘요. 번역을 다시 만들면 h 를 새 원문으로 계산해요 (fnv 아래). */
 (function(){
-var LANGS=['ko','en','es','fr','de','ja','zh','pt','ru','tr','it','pl','ar','nw','gk','au','sg','em'], NAMES={ko:'한국어',en:'English',es:'Español',fr:'Français',de:'Deutsch',ja:'日本語',zh:"简体中文",pt:"Português (Brasil)",ru:"Русский",tr:"Türkçe",it:"Italiano",pl:"Polski",ar:"العربية",nw:"Newspeak",gk:"번역기 한국어",au:"Aurebesh",sg:"Standard Galactic",em:"😀💬",gk:"번역기 한국어"};
+var LANGS=['ko','en','es','fr','de','ja','pt','ru','tr','it','pl','ar','nw','gk','au','sg','em'], NAMES={ko:'한국어',en:'English',es:'Español',fr:'Français',de:'Deutsch',ja:'日本語',zh:"简体中文",pt:"Português (Brasil)",ru:"Русский",tr:"Türkçe",it:"Italiano",pl:"Polski",ar:"العربية",nw:"Newspeak",gk:"번역기 한국어",au:"Aurebesh",sg:"Standard Galactic",em:"😀💬",gk:"번역기 한국어"};
 /* Gatecrash 는 문서가 생겨서 nowiki 여도 위키에 보여요 */
 var GAMES=(window.FF_REG||[]).filter(function(e){ return !e.hub && (!e.nowiki || e.id==='gatecrash'); }).map(function(e){ return [e.id,e.name]; }).concat([['tools','Tools'],['educations','Educations'],['account','Community & Account'],['hub','Hub']]);   /* 게임은 games/ff-lang.js 의 FF_REG 에서 와요 */
 /* SeumArena 는 FF_REG 에 아직 없어서 여기서 Stickseum 바로 뒤에 넣어요 (FF_REG 에 생기면 중복 없이 그쪽을 써요) */
