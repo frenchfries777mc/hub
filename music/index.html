@@ -306,7 +306,7 @@ GAMES.forEach(function(g){
     if(hasV) h+='<details class="vg"'+(vi===0?' open':'')+'><summary><span class="car">▸</span><b>'+esc(v===ORI&&!g.ori?tt('오리지널','Original'):v)+'</b>'+(vi===0&&!g.noTag?'<i class="tg">'+esc(tt('최신','New'))+'</i>':'')+'<span class="ct">'+tl.length+esc(tt('곡',' tracks'))+'</span></summary>';
     h+='<div class="list">';
   tl.forEach(function(tk){ var i=all.length; all.push({f:tk.f,n:g.name+' · '+t(tk.n)});
-    h+='<div class="tr" id="tr'+i+'"><button class="pb" data-i="'+i+'" aria-label="'+esc(t('play'))+'">▶</button><div><div class="nm">'+esc(t(tk.n))+'</div><div class="ds">'+esc(t(tk.d))+'</div></div><span class="tm" id="tm'+i+'">–:––</span><button type="button" class="fv" data-i="'+i+'" aria-label="즐겨찾기" title="즐겨찾기">♡</button><a class="dl" href="'+esc(tk.ext||tk.f)+'"'+(tk.ext?' target="_blank" rel="noopener"':' download="'+esc(dlName(g.name,tk.n))+'"')+' aria-label="'+esc(tt('다운로드','Download'))+'" title="'+esc(tt('다운로드','Download'))+'">⬇</a></div>'; });
+    h+='<div class="tr" id="tr'+i+'"><button class="pb" data-i="'+i+'" aria-label="'+esc(t('play'))+'">▶</button><div><div class="nm">'+esc(t(tk.n))+'</div><div class="ds">'+esc(t(tk.d))+'</div></div><span class="tm" id="tm'+i+'">–:––</span><button type="button" class="fv" data-i="'+i+'" aria-label="즐겨찾기" title="즐겨찾기">♡</button></div>'; });
     h+='</div>'; if(hasV) h+='</details>';
   });
   h+='</div></section>';
@@ -332,7 +332,6 @@ function favPaint(){ all.forEach(function(tk,i){ var r=document.getElementById('
   var fb=document.getElementById('favBtn'); if(fb){ fb.classList.toggle('on',favOnly); fb.textContent=favOnly?'♥ 내 곡만 보는 중':'♥ 내 곡만 보기'; } }
 var fbar=document.createElement('div'); fbar.className='favBar'; fbar.innerHTML='<button type="button" id="favBtn">♥ 내 곡만 보기</button>'; box.parentNode.insertBefore(fbar,document.querySelector('.mu-back'));
 fbar.querySelector('button').onclick=function(){ if(!favOnly&&!Object.keys(fav).some(function(k){ return fav[k]; })){ this.textContent='먼저 곡 오른쪽 ♡를 눌러 주세요'; return; } favOnly=!favOnly; favPaint(); muShow(favOnly?'fav':null); };
-box.addEventListener('click',function(e){ var d=e.target.closest('a.dl'); if(!d||d.target==='_blank'||!window.FFAuth) return; e.preventDefault(); Promise.resolve(FFAuth.ready).then(function(){ if(FFAuth.user()){ var a=document.createElement('a'); a.href=d.href; a.download=d.getAttribute('download')||''; document.body.appendChild(a); a.click(); a.remove(); } else FFAuth.openLogin(); }); });
 box.addEventListener('click',function(e){ var b=e.target.closest('.fv'); if(!b) return; var f=all[+b.getAttribute('data-i')].f; if(fav[f]) delete fav[f]; else fav[f]=1; favSave(); favPaint(); });
 favPaint();
 var au=new Audio(), cur=-1, loop=false; au.preload='none';
