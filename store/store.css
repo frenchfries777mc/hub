@@ -1,6 +1,6 @@
 /* 앱 스토어(올리기·검토·소개 페이지) 공용 스타일: apps.frenchfries777.com 과 같은 색과 모양 */
 :root{
-  --bg:#0e0e0e; --panel:#171717; --panel2:#201e1a; --line:#2e2b25; --fg:#ece6d8; --dim:#a39c8c; --fry:#d9b45f; --fryfg:#1a1206; --btn:#26231d; --bad:#ff7a6b; --ok:#7ccf8f;
+  --bg:#0e0e0e; --panel:#171717; --panel2:#201e1a; --line:#2e2b25; --fg:#ece6d8; --dim:#a39c8c; --fry:#ffd54a; --fryfg:#1a1206; --btn:#26231d; --bad:#ff7a6b; --ok:#7ccf8f;
   --head:'Space Grotesk','Noto Sans KR',system-ui,sans-serif; --body:'Noto Sans KR',system-ui,-apple-system,'Segoe UI',sans-serif;
   --ffr-fg:#ece6d8;--ffr-dim:#a39c8c;--ffr-line:#3a362d;--ffr-bg2:#171717;--ffr-acc:#d9b45f;--ffr-accfg:#1a1206;--ffr-star:#d9b45f;--ffr-bad:#ff7a6b;
   color-scheme:dark;
