@@ -243,7 +243,7 @@ h1{font-size:26px;margin:18px 0 4px}h2{font-size:18px;margin:28px 0 10px}
 <h1>🪙 Earn Hub Coin</h1>
 <p class="sub">허브 코인을 버는 프로그램 목록입니다.</p>
 <section class="games">
-<article class="game st"><a class="shot" href="#stock"><span class="badge">NEW</span><div class="art2" style="background:radial-gradient(90% 120% at 50% 20%,#7a2f38,#0e121b 80%)">📈</div></a><div class="body"><h2>Stock<b>s</b></h2><div class="tags"><span>회사 9곳</span><span>실시간</span><span>매주 초기화</span></div><div class="desc">아메시스트 코인(aC)으로 사이트 회사 주식을 사고팝니다. 일요일 1등은 허브 코인 50개.<ul><li>사는 사람, 업데이트 수, 머문 시간이 가격을 움직여요</li><li>가진 게 없을 때 매도하면 공매, 자산의 30%까지</li><li>매주 월요일 00:00 10,000 aC로 초기화</li></ul></div><div class="acts"><a class="play" href="#stock"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"></path></svg>들어가기</a></div></div></article>
+<article class="game st"><a class="shot" href="#stock"><span class="badge">NEW</span><div class="art2" style="background:radial-gradient(90% 120% at 50% 20%,#7a2f38,#0e121b 80%)">📈</div></a><div class="body"><h2>Stock<b>s</b></h2><div class="tags"><span>회사 9곳</span><span>실시간</span><span>매주 초기화</span></div><div class="desc">아메시스트 코인(aC)으로 사이트 회사 주식을 사고팝니다. 일요일 1등은 허브 코인 50개.<ul><li>사는 사람, 업데이트 수, 머문 시간이 가격을 움직여요</li><li>가진 주식만 팔 수 있어요</li><li>매주 월요일 00:00 10,000 aC로 초기화</li></ul></div><div class="acts"><a class="play" href="#stock"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"></path></svg>들어가기</a></div></div></article>
 </section>
 </div>
 <div id="v2" style="display:none">
@@ -257,7 +257,6 @@ h1{font-size:26px;margin:18px 0 4px}h2{font-size:18px;margin:28px 0 10px}
 <div class="tb2" id="grid"></div>
 <h2>알아두기</h2>
 <div class="ex">
-<div class="box"><h3>공매도란?</h3><p>따로 버튼은 없습니다. 가진 주식이 없을 때 매도하면 그게 공매(먼저 팔기)이고, 나중에 매수하면 갚는 것입니다. 내려가면 이익, 올라가면 손해이고, 공매는 자산의 30%까지입니다.</p></div>
 <div class="box"><h3>가격은 어떻게 움직이나요</h3><p>매수는 올리고 매도는 내립니다. 사이트 회사는 어제보다 업데이트가 많으면 자정에 한 번 오르고 적으면 한 번 내립니다. 머문 시간도 올립니다. Chat·Patatas·Taloric은 머문 시간만 봅니다.</p></div>
 <div class="box"><h3>잠수 방지</h3><p>입력(클릭·키보드)이 있을 때만 시간이 쌓이고, 한 사람당 하루 최대 1시간까지만 인정합니다.</p></div>
 <div class="box"><h3>매주 초기화</h3><p>매주 월요일 00:00(KST)에 모두 10,000 aC로 시작합니다. 지난주에 aC가 가장 많은 사람이 허브 코인 50개를 받습니다.</p></div>
@@ -277,20 +276,20 @@ function spark(h,c){h=(h||[]).slice(-40);if(h.length<2)return '';var mn=Math.min
 return '<svg class="sk" viewBox="0 0 300 34" preserveAspectRatio="none"><polyline fill="none" stroke="'+c+'" stroke-width="2" points="'+h.map(function(v,i){return (i*300/(h.length-1)).toFixed(1)+','+(31-(v-mn)/d*28).toFixed(1)}).join(' ')+'"/></svg>'}
 function draw(){if(!st)return;var me=st.me,pos=me&&me.pos||{};
 $('tot').textContent=me?fmt(me.total)+' aC':'—';
-$('brk').textContent=me?('현금 '+fmt(me.cash)+' · 주식 '+fmt(me.stocks)+' · 공매 '+fmt(me.shorts)):'로그인하면 10,000 aC로 시작해요';
+$('brk').textContent=me?('현금 '+fmt(me.cash)+' · 주식 '+fmt(me.stocks)):'로그인하면 10,000 aC로 시작해요';
 $('top').innerHTML=(st.top||[]).map(function(t,i){return '<li><span>'+(i+1)+'. '+esc(t.name)+'</span><span>'+fmt(t.total)+' aC</span></li>'}).join('')||'<li><span>아직 없어요</span><span></span></li>';
 var HD='<div class="rw h"><span>회사</span><span>현재가</span><span>등락</span><span>추이</span><span>움직이는 것</span><span>보유</span><span>거래</span></div>';
 $('grid').innerHTML=HD+st.co.map(function(c){var ch=(c.price-c.open)/c.open*100,cl=ch>=0?'up':'dn',s=pos[c.id]||0,col=COL[c.id]||'#ffc93c';
 return '<div class="rw" style="--c:'+col+'"><div class="a-n nm"><b><span class="t">'+esc(c.id.toUpperCase())+'</span>'+esc(c.name)+'</b><small>'+esc(DESC[c.id]||'')+'</small></div>'+
 '<div class="a-p px">'+(+c.price).toFixed(1)+' <small>aC</small></div><div class="a-c chg '+cl+'">'+(ch>=0?'▲ ':'▼ ')+Math.abs(ch).toFixed(1)+'%</div><div class="a-s">'+spark(c.hist,col)+'</div>'+
 '<div class="a-f fm">'+(c.grp==='stay'?'머문 시간':'거래 · 업데이트 · 머문 시간')+'</div>'+
-'<div class="a-o">'+(s<0?'공매 '+(-s)+'주':'보유 '+s+'주')+'</div>'+
+'<div class="a-o">'+'보유 '+s+'주'+'</div>'+
 '<div class="a-t tr"><button class="bu" data-c="'+esc(c.id)+'" data-a="buy">매수</button><button class="se" data-c="'+esc(c.id)+'" data-a="sell">매도</button></div></div>'}).join('')}
 async function load(){try{if(!sb)sb=await FFAuth.ready;if(!sb)return;var r=await sb.rpc('ff_stock_state');if(r.error){if(!st)$('grid').innerHTML='<div class="rw"><span>주식이 아직 준비 중이에요.</span></div>';return}st=r.data;draw()}catch(e){}}
 $('grid').addEventListener('click',async function(e){var b=e.target.closest('button[data-c]');if(!b||busy)return;
 if(!(window.FFAuth&&FFAuth.user&&FFAuth.user())){toast('로그인하면 거래할 수 있어요',1);try{FFAuth.openLogin()}catch(x){}return}
 busy=true;try{var r=await sb.rpc('ff_stock_trade',{p_co:b.dataset.c,p_side:b.dataset.a});
-if(r.error){var m=r.error.message||'';toast(/cash/.test(m)?'현금이 부족합니다':/short limit/.test(m)?'공매는 자산의 30%까지입니다':'거래할 수 없어요',1)}else{st=r.data;draw();var c=st.co.filter(function(x){return x.id===b.dataset.c})[0];toast(c.name+' 1주 '+(b.dataset.a==='buy'?'매수':'매도')+' '+(+c.price).toFixed(1)+' aC')}}catch(x){toast('거래할 수 없어요',1)}busy=false});
+if(r.error){var m=r.error.message||'';toast(/cash/.test(m)?'현금이 부족합니다':/no shares/.test(m)?'가진 주식이 없어요':'거래할 수 없어요',1)}else{st=r.data;draw();var c=st.co.filter(function(x){return x.id===b.dataset.c})[0];toast(c.name+' 1주 '+(b.dataset.a==='buy'?'매수':'매도')+' '+(+c.price).toFixed(1)+' aC')}}catch(x){toast('거래할 수 없어요',1)}busy=false});
 function cd(){var n=new Date(),k=new Date(n.getTime()+9*36e5),d=(8-k.getUTCDay())%7||7,end=Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate()+d)-k.getTime();
 $('cd').textContent=Math.floor(end/864e5)+'일 '+Math.floor(end%864e5/36e5)+'시간 '+Math.floor(end%36e5/6e4)+'분'}cd();setInterval(cd,30000);
 function route(){var s=location.hash==='#stock';$('v1').style.display=s?'none':'';$('v2').style.display=s?'':'none';clearInterval(poll);if(s){load();poll=setInterval(function(){if(!document.hidden)load()},5000)}}
