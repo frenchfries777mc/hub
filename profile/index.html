@@ -644,8 +644,8 @@ body{background-image:none!important}
       '<div class="px-act" id="pxAct"></div>';
     mountAct(); ownerBox(); newsBox(); }
   function games(){
-    $('pxGames').innerHTML=GL.map(function(g){ var n=PLAYED[g[0]]; return '<div class="px-g"><img alt="'+esc(g[1])+'" loading="lazy" src="https://frenchfries777.com/games/og/'+g[0]+'.jpg"><span>'+(U||VID?(n?n+'회':'아직 안 해봤어요'):'—')+'</span></div>'; }).join('');
-    $('pxAch').innerHTML=GL.map(function(g){ var A=ACH[g[0]]||[0,0], pct=A[1]?Math.round(A[0]/A[1]*100):0; return '<div class="px-a"><img alt="" loading="lazy" src="https://frenchfries777.com/games/og/'+g[0]+'.jpg"><div><div class="px-ar"><b>'+esc(g[1])+'</b><span>'+(A[1]?A[0]+' / '+A[1]:'—')+'</span></div><div class="px-bar"><i data-w="'+pct+'"></i></div></div></div>'; }).join('');
+    $('pxGames').innerHTML=GL.map(function(g){ var n=PLAYED[g[0]]; return '<div class="px-g"><img alt="'+esc(g[1])+'" loading="lazy" src="https://frenchfries777.com/games/og/'+g[0]+'.jpg?v=20261211"><span>'+(U||VID?(n?n+'회':'아직 안 해봤어요'):'—')+'</span></div>'; }).join('');
+    $('pxAch').innerHTML=GL.map(function(g){ var A=ACH[g[0]]||[0,0], pct=A[1]?Math.round(A[0]/A[1]*100):0; return '<div class="px-a"><img alt="" loading="lazy" src="https://frenchfries777.com/games/og/'+g[0]+'.jpg?v=20261211"><div><div class="px-ar"><b>'+esc(g[1])+'</b><span>'+(A[1]?A[0]+' / '+A[1]:'—')+'</span></div><div class="px-bar"><i data-w="'+pct+'"></i></div></div></div>'; }).join('');
     [].forEach.call(document.querySelectorAll('.px-bar i'),function(i){ i.style.width=i.getAttribute('data-w')+'%'; }); }
 
   /* newgame-ok: 캐릭터 사진이 있는 게임만 */
