@@ -1,0 +1,22 @@
+{
+ "about": "사이트 전체에서 쓰는 기준 언어 목록이에요. 새 게임이나 새 번역은 이 목록을 따라요.",
+ "source": "ko",
+ "translated": ["en", "es", "fr", "de", "ja"],
+ "fallback_to_en": ["pt", "ru", "tr", "it", "pl", "ar", "nw"],
+ "korean_style": ["gk"],
+ "scripts_of_en": ["au", "sg", "em"],
+ "removed": ["zh"],
+ "picker_order": ["ko", "en", "es", "fr", "de", "ja", "pt", "ru", "tr", "it", "pl", "ar", "nw", "gk", "au", "sg", "em"],
+ "names": {
+  "ko": "한국어", "en": "English", "es": "Español", "fr": "Français", "de": "Deutsch", "ja": "日本語",
+  "pt": "Português (Brasil)", "ru": "Русский", "tr": "Türkçe", "it": "Italiano", "pl": "Polski", "ar": "العربية",
+  "nw": "Newspeak", "gk": "번역기 한국어", "au": "Aurebesh", "sg": "Standard Galactic", "em": "Emoji"
+ },
+ "notes": {
+  "translated": "위키 tr/<lang>.json, 패치노트 tr, 게임 i18n 표에 꼭 넣는 언어예요.",
+  "fallback_to_en": "번역이 따로 없으면 영어를 보여 줘요. 허브 패치노트처럼 직접 번역이 있으면 그걸 써요.",
+  "korean_style": "번역기를 거친 듯한 한국어 표기예요. 없으면 한국어 원문을 보여 줘요.",
+  "scripts_of_en": "영어 글을 다른 글자로 그려요. 따로 번역하지 않아요.",
+  "removed": "2026-12-04에 뺐어요. 새 번역에 넣지 않아요."
+ }
+}
