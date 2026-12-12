@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Newsletter - Frenchfries777</title>
+<meta name="theme-color" content="#0e0e0e">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+  :root{--bg:#0e0e0e;--tx:#ece6d8;--dim:#a39c8c;--ln:#2e2b25;--in:#161512;--gold:#d4af37}
+  html,body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+  main{max-width:1100px;margin:0 auto;padding:28px 16px 60px}
+  h1{margin:0 0 6px;font-size:24px}h1 i{font-style:normal;color:var(--gold)}
+  .sub{margin:0 0 22px;color:var(--dim);font-size:14px;line-height:1.6}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  label{display:block;margin:14px 0 6px;font-size:13px;font-weight:700;color:var(--dim)}
+  input,textarea{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--in);color:var(--tx);font:inherit;font-size:14px}
+  textarea{min-height:70px;resize:vertical}
+  .item{margin-top:14px;padding:12px 14px;border-radius:14px;border:1px solid var(--ln)}
+  .item h3{margin:0;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+  .item h3 button{padding:4px 10px;font-size:12px}
+  button{padding:11px 16px;border-radius:12px;border:1px solid var(--ln);background:none;color:var(--tx);font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+  button.gold{background:var(--gold);border-color:var(--gold);color:#1a1408}
+  button:disabled{opacity:.55;cursor:default}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .msg{margin-top:12px;min-height:20px;font-size:14px;color:var(--dim)}
+  .msg.ok{color:#7fd18b}.msg.bad{color:#ff8a7a}
+  iframe{width:100%;height:760px;border:1px solid var(--ln);border-radius:14px;background:#f2f3f5}
+  .gate{padding:40px 0;text-align:center;color:var(--dim)}
+  .hint{font-size:12px;color:var(--dim);margin-top:4px}
+</style>
+</head>
+<body>
+<main data-notr>
+  <h1>🍟 소식지 <i>보내기</i></h1>
+  <p class="sub">새 게임·업데이트 소식에 동의한 사람에게만 가요. 메일마다 수신 거부 링크가 들어가고, 같은 소식 이름(key)은 같은 사람에게 두 번 가지 않아요.</p>
+  <div id="gate" class="gate">로그인 상태를 확인하고 있어요…</div>
+  <div id="app" class="grid" hidden>
+    <section>
+      <label for="fKey">소식 이름 (key, 영어 소문자·숫자·-)</label>
+      <input id="fKey" placeholder="2026-12-new-games" maxlength="60" autocomplete="off">
+      <div class="hint">보내기 할 때만 써요. 같은 이름으로 다시 보내면 아직 못 받은 사람에게만 가요.</div>
+      <label for="fSubject">메일 제목</label>
+      <input id="fSubject" maxlength="120">
+      <label for="fPre">미리 보기 문장 (메일함 목록에 보이는 한 줄, 선택)</label>
+      <input id="fPre" maxlength="150">
+      <label for="fTitle">본문 제목 (비우면 메일 제목을 써요)</label>
+      <input id="fTitle" maxlength="120">
+      <label for="fIntro">첫 문단</label>
+      <textarea id="fIntro" maxlength="2000"></textarea>
+      <div id="items"></div>
+      <div class="row"><button type="button" id="addItem">소식 칸 추가</button></div>
+      <label for="fOutro">마지막 문단 (선택)</label>
+      <textarea id="fOutro" maxlength="1000"></textarea>
+      <div class="row">
+        <button type="button" id="bPreview">미리 보기</button>
+        <button type="button" id="bTest">나에게 테스트 보내기</button>
+        <button type="button" class="gold" id="bSend" disabled>동의한 사람에게 보내기</button>
+      </div>
+      <div class="msg" id="msg"></div>
+    </section>
+    <section>
+      <label>미리 보기</label>
+      <iframe id="preview" sandbox="" title="미리 보기"></iframe>
+    </section>
+  </div>
+</main>
+<script src="https://frenchfries777.com/games/ff-auth.js?v=20261204a"></script>
+<script>
+(function(){
+  var FN='https://kebsbuvuutilitwlvxzv.supabase.co/functions/v1/ff-nl-send';
+  var ERR={auth:'로그인이 필요해요.',forbidden:'관리자 계정만 쓸 수 있어요.',subject:'메일 제목을 적어 주세요.',empty:'첫 문단이나 소식 칸을 하나 이상 채워 주세요.',
+    noemail:'이 관리자 계정에는 받을 메일 주소가 없어요. Gmail 인증이나 Google·GitHub 로그인으로 주소가 확인된 계정이어야 테스트를 받을 수 있어요.',
+    key:'소식 이름은 영어 소문자·숫자·-로 3~60자예요.',count:'그 사이에 받는 사람 수가 바뀌었어요. 미리 보기를 다시 눌러 주세요.',nokey:'메일 키가 설정되지 않았어요.',send:'메일 서비스가 보내지 못했어요.',db:'데이터베이스 오류예요.',origin:'이 주소에서는 쓸 수 없어요.'};
+  var count=null, sb=null;
+  function $(i){ return document.getElementById(i); }
+  function say(t,cls){ var m=$('msg'); m.textContent=t||''; m.className='msg'+(cls?' '+cls:''); }
+  function itemBox(v){ v=v||{}; var d=document.createElement('div'); d.className='item';
+    d.innerHTML='<h3><span>소식 칸</span><button type="button">빼기</button></h3><label>제목</label><input data-f="title" maxlength="120"><label>내용</label><textarea data-f="text" maxlength="1000"></textarea><label>링크 (https://, 선택)</label><input data-f="url" maxlength="500" placeholder="https://frenchfries777.com/games/"><label>그림 주소 (https://, 선택)</label><input data-f="image" maxlength="500"><label>버튼 글자 (비우면 "자세히 보기")</label><input data-f="button" maxlength="30">';
+    [].forEach.call(d.querySelectorAll('[data-f]'),function(el){ el.value=v[el.getAttribute('data-f')]||''; el.oninput=dirty; });
+    d.querySelector('h3 button').onclick=function(){ d.remove(); dirty(); };
+    $('items').appendChild(d); }
+  function issue(){ return { key:$('fKey').value.trim().toLowerCase(), subject:$('fSubject').value.trim(), preheader:$('fPre').value.trim(), title:$('fTitle').value.trim(),
+    intro:$('fIntro').value.trim(), outro:$('fOutro').value.trim(),
+    items:[].map.call($('items').children,function(d){ var o={}; [].forEach.call(d.querySelectorAll('[data-f]'),function(el){ o[el.getAttribute('data-f')]=el.value.trim(); }); return o; }) }; }
+  /* Any edit means the preview (and its recipient count) is out of date, so sending waits for a new preview. */
+  function dirty(){ count=null; $('bSend').disabled=true; $('bSend').textContent='동의한 사람에게 보내기'; }
+  async function call(body){ var s=(await sb.auth.getSession()).data.session; if(!s) throw {error:'auth'};
+    var r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+s.access_token},body:JSON.stringify(body)});
+    var j=await r.json().catch(function(){ return {}; }); if(!r.ok||j.error) throw j; return j; }
+  function fail(e){ say(ERR[e&&e.error]||'처리하지 못했어요.','bad'); }
+  function busy(on){ ['bPreview','bTest'].forEach(function(i){ $(i).disabled=on; }); if(on) $('bSend').disabled=true; }
+  $('bPreview').onclick=async function(){ busy(true); say('미리 보기를 만들고 있어요…');
+    try{ var j=await call({mode:'preview',issue:issue()}); $('preview').srcdoc=j.html; count=j.recipients;
+      say('지금 동의한 사람은 '+count+'명이에요. 보내기 전에 나에게 테스트로 먼저 받아 보세요.','ok');
+      $('bSend').textContent='동의한 '+count+'명에게 보내기'; busy(false); $('bSend').disabled=!(count>0); }
+    catch(e){ fail(e); busy(false); } };
+  $('bTest').onclick=async function(){ busy(true); say('테스트 메일을 보내고 있어요…');
+    try{ var j=await call({mode:'test',issue:issue()}); say(j.to+' 로 테스트 메일을 보냈어요. 제목 앞에 [테스트]가 붙어요.','ok'); }
+    catch(e){ fail(e); } busy(false); if(count>0) $('bSend').disabled=false; };
+  $('bSend').onclick=async function(){ var x=issue();
+    if(!/^[a-z0-9][a-z0-9-]{2,59}$/.test(x.key)){ say(ERR.key,'bad'); return; }
+    if(!(count>0)) return;
+    if(!confirm('"'+x.subject+'"\n\n동의한 '+count+'명에게 지금 보낼까요? 보낸 메일은 되돌릴 수 없어요.')) return;
+    busy(true); say('보내고 있어요…');
+    try{ var j=await call({mode:'send',issue:x,expect:count});
+      say(j.sent+'명에게 보냈어요.'+(j.skipped?' 이미 받은 '+j.skipped+'명은 건너뛰었어요.':'')+(j.failed?' '+j.failed+'명은 보내지 못했어요. 같은 이름으로 다시 보내면 그 사람들에게만 가요.':''),j.failed?'bad':'ok'); }
+    catch(e){ fail(e); }
+    busy(false); dirty(); };
+  $('addItem').onclick=function(){ itemBox(); dirty(); };
+  ['fKey','fSubject','fPre','fTitle','fIntro','fOutro'].forEach(function(i){ $(i).oninput=dirty; });
+  itemBox();
+  function gate(){ var A=window.FFAuth;
+    A.ready.then(async function(){ sb=A.client&&A.client(); var u=A.user&&A.user();
+      if(!sb||!u){ $('gate').hidden=false; $('app').hidden=true; $('gate').innerHTML='관리자 계정으로 로그인해 주세요. <button type="button" id="gLogin">로그인</button>'; $('gLogin').onclick=function(){ A.openLogin(); }; return; }
+      var r=null; try{ r=await sb.rpc('ff_is_admin'); }catch(e){}
+      if(!(r&&r.data===true)){ $('gate').hidden=false; $('gate').textContent='관리자 계정만 쓸 수 있어요.'; $('app').hidden=true; return; }
+      $('gate').hidden=true; $('app').hidden=false; }); }
+  (function wire(){ var A=window.FFAuth; if(!A){ setTimeout(wire,200); return; } gate(); if(A.onChange) A.onChange(gate); })();
+})();
+</script>
+</body>
+</html>
