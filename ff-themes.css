@@ -1,14 +1,13 @@
-/* Frenchfries777 colour themes for the rebuilt hub-side pages (dark, light).
-   The pages are drawn dark; light flips it with a root filter. */
-html[data-ff-theme=light]{filter:invert(1) hue-rotate(180deg);background:#fff!important}
-html[data-ff-theme=light] img,html[data-ff-theme=light] video,html[data-ff-theme=light] canvas,html[data-ff-theme=light] iframe,html[data-ff-theme=light] [data-noinv]{filter:invert(1) hue-rotate(180deg)}
-/* light theme: the top picture stays visible (it used to be hidden, which left the top of every page blank). A light veil over it keeps the dark text readable. The values are the pre-filter ones: the filter turns this dark veil into a light one. */
-html[data-ff-theme=light] .ffx-root>main>div[style*="gradient"]{background:linear-gradient(180deg,rgba(14,14,14,.62) 0,rgba(14,14,14,.72) 420px,rgba(14,14,14,.9) 800px,rgba(14,14,14,.88) 100%)!important}
-html[data-ff-theme=light] .ffm-hero>div[style*="gradient"]{background:none!important}
-html[data-ff-theme=light] .ffx-root>main{background:#000!important}
-html[data-ff-theme=light] .sx-sw2{filter:invert(1) hue-rotate(180deg)}
-/* Window and button colours come from the --bg/--panel/--text/--dim/--line variables. ff-lang.js gives them light values for the light theme,
-   but this file flips the whole page with a filter, so those values came out inverted again (black windows, text unreadable). Give the variables
-   their dark values here: the filter then turns them light, and every window, button and menu that reads the variables stays readable.
-   The gold (--fry, --fry2) is set to the value that the filter turns into exactly the dark theme's gold (#d9b45f, #b8923a). */
-html[data-ff-theme=light][data-ff-size]:root{--bg:#0e0e0e;--panel:#171717;--panel2:#121212;--line:#2e2b25;--text:#ece6d8;--dim:#a39c8c;--fry:#6c4700;--fry2:#8f6911}
+/* Frenchfries777 colour themes for the hub pages (dark, light).
+   The pages are written dark. Their light look is generated from that dark CSS by tools/light-theme.mjs
+   (the <style id="ff-light-auto"> block in each page), and the shared colour variables (--bg --panel --line
+   --text --dim --fry --fry2) get their light values from ff-lang.js. Nothing is filtered or inverted, so
+   pictures, emoji and canvases keep their own colours in both themes. Hand-written light rules go here. */
+
+/* home page, the yellow band at the end: it stays yellow in both themes, so its black button and dark link keep their dark-theme colours */
+html[data-ff-theme=light] .hA-eb .b{background:#0b0b0b;color:#ffd54a}
+html[data-ff-theme=light] .hA-eb .l{color:#1c1405}
+
+/* games, tools and educations front pages: the hero pictures and videos are dark game art, so on white the whole layer sits lighter behind the dark title */
+html[data-ff-theme=light] .hero-bg{opacity:.55}
+@media(max-width:640px){html[data-ff-theme=light] .hero-bg{opacity:.25}}
