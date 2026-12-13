@@ -15,18 +15,20 @@
 <link rel="shortcut icon" href="../favicon.ico">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>
-  :root{--lp-bg:#0e0e0e;--lp-tx:#ece6d8;--lp-dim:#a39c8c;--lp-ln:#2e2b25;--lp-gold:#d9b45f}
-  html,body{margin:0;background:var(--lp-bg);color:var(--lp-tx);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+  :root{--lp-bg:#08090b;--lp-tx:#ECEEF2;--lp-dim:#8F96A3;--lp-ln:#24262d;--lp-gold:#ffd54a}
+  html,body{margin:0;background:radial-gradient(ellipse at 50% 0%,#1a1810 0%,var(--lp-bg) 60%) no-repeat,var(--lp-bg);color:var(--lp-tx);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
   body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:0 16px;box-sizing:border-box}
-  header{order:0;display:flex;flex-direction:column;align-items:center;gap:10px;margin:7vh 0 18px}
+  /* 새 로그인 창(2026-12-14)은 창 안에 로고가 있어서, 위 큰 로고는 숨기고 창을 가운데에 둬요 */
+  header{display:none}
+  #ffaModal{margin-top:8vh}
   header img{width:88px;height:88px;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
   header a{display:flex;flex-direction:column;align-items:center;gap:12px;text-decoration:none;color:inherit}
   header b{font-size:24px;letter-spacing:.08em}header b i{font-style:normal;color:var(--lp-gold)}
   /* ff-auth.js의 로그인 창을 이 페이지에서는 팝업이 아니라 본문으로 보여요 */
   #ffaModal{position:static!important;inset:auto!important;order:1;display:flex!important;background:none!important;padding:0!important;width:100%;justify-content:center}
-  #ffaModal .b{max-width:380px!important}
+  #ffaModal .b{max-width:420px!important}
   nav{order:2;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 8px}
-  nav a{padding:10px 18px;border-radius:12px;border:1px solid var(--lp-ln);color:var(--lp-tx);text-decoration:none;font-weight:700;font-size:14px}
+  nav a{padding:9px 16px;border-radius:99px;border:1px solid var(--lp-ln);color:var(--lp-dim);text-decoration:none;font-weight:500;font-size:14px}
   nav a:hover{border-color:var(--lp-gold);color:var(--lp-gold)}
   footer{order:3;margin-top:auto;padding:22px 0 18px;color:var(--lp-dim);font-size:13px;text-align:center}
   footer a{color:inherit}
@@ -42,7 +44,7 @@
   <a href="https://frenchfries777.com/">Hub</a>
 </nav>
 <footer><span class="ff-copy">© 2026 Frenchfries777 · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></span></footer>
-<script src="https://frenchfries777.com/games/ff-auth.js?v=20261204a"></script>
+<script src="https://frenchfries777.com/games/ff-auth.js?v=20261214a"></script>
 <script>
 (function(){
   var up=new URLSearchParams(location.search).get('m')==='up';
