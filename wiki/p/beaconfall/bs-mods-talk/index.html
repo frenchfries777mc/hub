@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="copyright" content="© 2026 Frenchfries777. CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/)">
+<title>모드끼리 소통하기 - Beaconfall 위키 · Frenchfries777</title>
+<meta name="description" content="모드 여러 개를 함께 켜면 서로의 존재를 확인하고, 신호와 값을 주고받을 수 있다.">
+<link rel="canonical" href="https://frenchfries777.com/wiki/p/beaconfall/bs-mods-talk/">
+<meta property="og:title" content="모드끼리 소통하기 - Beaconfall 위키 · Frenchfries777"><meta property="og:description" content="모드 여러 개를 함께 켜면 서로의 존재를 확인하고, 신호와 값을 주고받을 수 있다."><meta property="og:type" content="article"><meta property="og:url" content="https://frenchfries777.com/wiki/p/beaconfall/bs-mods-talk/"><meta property="og:site_name" content="Frenchfries777">
+<meta name="theme-color" content="#0e0e0e">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/store/theme.js?v=1"></script>
+<link rel="stylesheet" href="/store/store.css?v=2">
+<style>.info{border-collapse:collapse;margin:0 0 14px}.info th{text-align:left;padding:4px 14px 4px 0;color:var(--dim,#a39c8c);vertical-align:top}.info td{padding:4px 0}pre{overflow:auto;padding:12px;border-radius:10px;background:rgba(127,127,127,.12)}.wl{columns:2 260px;gap:24px}.wl a{display:block;margin:2px 0}.crumb{font-size:14px;opacity:.8}.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="/"><img src="/favicon.svg" alt="" width="30" height="30"><span>FRENCHFRIES<b>777</b></span></a>
+    <nav class="nav"><a href="/">Hub</a><a href="/games/">Games</a><a href="/educations/">Educations</a><a href="/tools/">Tools</a><a href="/wiki/p/">Wiki</a></nav>
+  </header>
+  <main>
+    <p class="crumb"><a href="/wiki/p/">위키</a> › Beaconfall</p>
+    <h1>모드끼리 소통하기</h1>
+    <table class="info"><tr><th>분류</th><td>모드 / 문법 안내</td></tr><tr><th>모양</th><td>use_mod_uuid / signal / publish_aliases</td></tr><tr><th>같이 보기</th><td><b>변수와 글자 값</b></td></tr></table><p>모드 여러 개를 함께 켜면 서로의 존재를 확인하고, 신호와 값을 주고받을 수 있다.</p><h2>모드 설명과 고유 번호</h2><pre><code>11111111-2222-3333-4444-555555555555
+mod &quot;My Mod&quot;
+mod_describtion: &quot;A short description&quot;
+use_mod_uuid: 11111111-2222-3333-4444-555555555555
+
+on join:
+    say &quot;Hello&quot;</code></pre><ul><li>맨 첫 줄에 uuid를 쓰면 그 모드의 고유 번호가 된다.</li><li><code>mod_describtion:</code> 업로드할 때 설명칸을 미리 채운다. 1~120자이다. <code>mod_description</code>이라고 써도 읽는다.</li><li><code>use_mod_uuid:</code> 이 모드가 함께 쓰는 다른 모드의 번호이다. 5개까지 쓴다.</li></ul><h2>다른 모드가 켜져 있나</h2><pre><code>mod &quot;Needs Other&quot;
+
+on join:
+    if mod &quot;Other Mod&quot;:
+        say &quot;Other Mod found&quot;
+    else:
+        say &quot;\cThis mod needs Other Mod&quot;</code></pre><p><code>if not mod &quot;이름&quot;:</code>으로 반대도 확인한다.</p><h2>신호 보내고 받기</h2><ul><li><code>signal send &quot;이름&quot; to mod &quot;받는 모드&quot;</code> 신호를 보낸다. 값을 같이 보낼 수 있다 : <code>signal send &quot;hello&quot; &quot;value&quot; to mod &quot;Other&quot;</code> 또는 <code>signal send &quot;hello&quot; varname to mod &quot;Other&quot;</code></li><li><code>signal send &quot;이름&quot; to mod back</code> 신호를 보낸 모드에게 되돌려 보낸다.</li><li><code>on signal &quot;이름&quot;:</code> 신호를 받았을 때 실행한다.</li></ul><pre><code>mod &quot;Greeter&quot;
+
+on signal &quot;greet&quot;:
+    say &quot;Got a greeting&quot;</code></pre><h2>직접 별칭 만들기 : publish_aliases</h2><p>다른 모드가 쓰는 <code>%이름%</code>을 내가 만들어 줄 수 있다.</p><pre><code>mod &quot;My Alias&quot;
+
+publish_aliases:
+    aliases_name: &quot;%my_value%&quot;
+    use_command:
+        set variable {_got_} to &quot;&quot;
+        signal send &quot;%my_value%&quot; to mod &quot;My Alias&quot;
+        every 1 second:
+            if signal receive &quot;%my_value%&quot; into {_got_} run text replace &quot;%my_value%&quot; to {_got_}</code></pre><p>별칭 이름은 <code>%</code>로 감싸고 30자까지이며, 한 모드에 1000개까지 만들 수 있다.</p><h2>멀티플레이</h2><p>방에 들어온 사람에게는 방 주인이 켠 모드가 전해지고, 받는 사람이 동의하면 적용된다. 월드를 바꾸는 명령은 방 주인과 혼자 하는 게임에서만 실행된다.</p>
+    <div class="pn"><a href="/wiki/p/beaconfall/bs-define/">← 모드 정의하기</a><a href="/wiki/p/beaconfall/bs-examples/">자주 쓰는 예제 →</a></div>
+    <p class="crumb"><a href="/wiki/#beaconfall/bs-mods-talk">대화형 위키에서 열기 (고치기 · 번역 · 기록)</a></p>
+  </main>
+  <footer class="foot">
+    <span>Created by Frenchfries777 · <a href="/">허브로 가기</a> · <a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">문의</a></span>
+    <span class="ff-copy">© 2026 Frenchfries777 · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></span>
+  </footer>
+</div>
+</body>
+</html>

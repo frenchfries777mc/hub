@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="copyright" content="© 2026 Frenchfries777. CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/)">
+<title>Fry Sheet AI 기능 - Tools 위키 · Frenchfries777</title>
+<meta name="description" content="Fry Sheet의 AI는 두 가지 방법으로 쓴다. 리본의 AI 탭에서 여는 창과, 칸 안에 쓰는 AI 함수이다.">
+<link rel="canonical" href="https://frenchfries777.com/wiki/p/tools/sheet-ai/">
+<meta property="og:title" content="Fry Sheet AI 기능 - Tools 위키 · Frenchfries777"><meta property="og:description" content="Fry Sheet의 AI는 두 가지 방법으로 쓴다. 리본의 AI 탭에서 여는 창과, 칸 안에 쓰는 AI 함수이다."><meta property="og:type" content="article"><meta property="og:url" content="https://frenchfries777.com/wiki/p/tools/sheet-ai/"><meta property="og:site_name" content="Frenchfries777">
+<meta name="theme-color" content="#0e0e0e">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/store/theme.js?v=1"></script>
+<link rel="stylesheet" href="/store/store.css?v=2">
+<style>.info{border-collapse:collapse;margin:0 0 14px}.info th{text-align:left;padding:4px 14px 4px 0;color:var(--dim,#a39c8c);vertical-align:top}.info td{padding:4px 0}pre{overflow:auto;padding:12px;border-radius:10px;background:rgba(127,127,127,.12)}.wl{columns:2 260px;gap:24px}.wl a{display:block;margin:2px 0}.crumb{font-size:14px;opacity:.8}.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="/"><img src="/favicon.svg" alt="" width="30" height="30"><span>FRENCHFRIES<b>777</b></span></a>
+    <nav class="nav"><a href="/">Hub</a><a href="/games/">Games</a><a href="/educations/">Educations</a><a href="/tools/">Tools</a><a href="/wiki/p/">Wiki</a></nav>
+  </header>
+  <main>
+    <p class="crumb"><a href="/wiki/p/">위키</a> › Tools</p>
+    <h1>Fry Sheet AI 기능</h1>
+    <table class="info"><tr><th>여는 곳</th><td>리본의 AI 탭, 칸의 =AI 함수</td></tr><tr><th>탭</th><td>수식 만들기, AI 계산, 그래프 만들기, 표 만들기, 질문·요약</td></tr><tr><th>같이 쓰는 설정</th><td>공통 AI 설정</td></tr><tr><th>한계</th><td>자체 AI는 한 번에 60줄까지 읽는다</td></tr><tr><th>주의</th><td>AI 답은 직접 확인한다</td></tr></table><p>Fry Sheet의 AI는 두 가지 방법으로 쓴다. 리본의 <b>AI</b> 탭에서 여는 창과, 칸 안에 쓰는 AI 함수이다.</p><h2>AI 창의 다섯 탭</h2><ul><li><b>수식 만들기</b> : 하고 싶은 계산을 글로 쓰면 수식을 만들어 준다. 만든 수식에 오류가 있으면 오류가 있다고 알려 준다. 번역 요청은 =AI(&quot;스페인어로 번역&quot;, A2) 같은 AI 함수 수식으로 만들어 준다. 수식으로 만들 수 없는 요청은 억지로 수식을 만들지 않고 이유를 알려 준다.</li><li><b>AI 계산</b> : 말로 쓴 계산을 수식 하나로 바꾸고 결과를 보여 준다. 결과는 칸에 넣을 수 있다. 곱하기, 할인, 퍼센트, 제곱, 루트와 한글 숫자(예: 삼백 더하기 이십)는 AI 없이 바로 계산하고, 단위 변환도 AI 없이 바로 계산한다. 읽지 못하는 말만 AI가 수식으로 바꾸는데, 그 수식은 엔진으로 검사하고 한 번 다시 물어도 안 되면 안내한다.</li><li>단위 변환은 길이, 무게, 온도, 부피, 넓이, 속도, 시간, 데이터 용량과 평, 근, 돈을 지원한다. 예 : &quot;170cm는 몇 인치&quot;, &quot;섭씨 30도는 화씨&quot;. 칸에 직접 쓸 때는 CONVERT 함수를 쓴다.</li><li><b>그래프 만들기</b> : 탭을 열면 고른 표에 맞는 그래프(세로 막대, 가로 막대, 꺾은선, 원형, 산점도)를 이유와 함께 추천한다. <b>이 차트 만들기</b>로 바로 시트에 넣고 <b>다른 모양</b>으로 바꿔 볼 수 있다. AI 없이도 되고, AI를 켜면 설명을 다듬어 준다. 말로 부탁해도 알맞은 차트를 정해 <b>차트 넣기</b>로 넣는다.</li><li><b>표 만들기</b> : 예를 들어 우리 반 6명의 이름, 키, 좋아하는 과일 표라고 쓰면 표를 만든다. 최대 60줄 12칸이며, 미리 본 뒤 &quot;칸부터 넣기&quot; 버튼으로 시트에 넣는다.</li><li><b>질문·요약</b> : 고른 표를 보고 질문에 글로 답한다. 예시 버튼으로 세 줄 요약, 최대·최소, 눈에 띄는 점을 바로 물어볼 수 있다. 표를 고르지 않아도 질문할 수 있다.</li><li>질문·요약 탭은 자체 AI의 글 답변 설정을 쓴다. 같은 말 반복, 한자 섞임, 너무 긴 답을 막는다(공통 AI 설정 문서).</li><li>답을 쓸 때는 <b>보내기</b>, 중간에 멈추려면 <b>멈추기</b>를 누른다.</li><li>AI 창을 열면 수식 만들기 탭이 먼저 보인다. 창에는 AI가 잘하는 일(수식, 그래프, 표 만들기)과 틀릴 수 있는 일에 대한 안내가 나온다.</li><li>AI 창은 X 버튼을 눌러야만 닫힌다. 창 밖을 눌러도 닫히지 않는다.</li><li>AI 답 아래의 <b>틀렸어요</b> 단추를 누르면 맞는 답을 적는 창이 열리고, 적은 것은 이 기기에 저장된다.</li><li>AI 창에서 수식을 넣을 때 AI가 왜 그렇게 썼는지 한 줄 설명을 그 칸의 메모로 함께 넣는다(v34). 이미 메모가 있는 칸은 그대로 두고, 칸에 마우스를 올리면 메모가 보인다.</li></ul><h2>AI 함수</h2><ul><li>칸에 =AI(&quot;할 일&quot;, A2) 처럼 쓴다. 한 칸에 쓰고 아래로 끌어 채우면 한 열을 한 번에 처리한다.</li><li>예 : A열에 한국어 문장을 쓰고 B2에 =AI(&quot;영어로 번역&quot;, A2) 를 쓴 뒤 아래로 끌면 B열이 영어로 채워진다. &quot;일본어로 번역&quot;, &quot;한 줄로 요약&quot;, &quot;긍정/부정 분류&quot;처럼 할 일만 바꾸면 된다.</li><li>할 일 칸에 &#x27;주어&#x27;, &#x27;동사&#x27;, &#x27;날짜&#x27;, &#x27;이름&#x27;, &#x27;숫자&#x27; 같은 단어 하나만 써도 된다. =AI(&quot;주어&quot;, B1) 이면 B1의 글에서 그 부분만 골라 쓴다. 여러 개이면 쉼표로 구분한다. &#x27;주어만&#x27;, &#x27;날짜 찾기&#x27;, &#x27;subject&#x27;처럼 써도 같은 뜻으로 처리한다.</li><li>쓸 수 있는 말의 예: 주어, 서술어, 동사, 목적어, 명사, 대명사, 형용사, 날짜, 시간, 요일, 이름, 장소, 숫자, 금액, 전화번호, 이메일, 주소, 나라, 도시, 색, 키워드</li><li>=AI(&quot;목적어&quot;, B1)처럼 주어, 목적어, 보어, 서술어, 부사어, 관형어를 쓰면 AI에게 그 성분을 알아보는 방법과 예시를 함께 보내서 덜 헷갈리게 한다. 예를 들어 &quot;동생이 사과를 먹었다&quot;의 목적어는 사과를이다.</li><li>=AI(&quot;명사&quot;, 칸)은 문장의 명사를 빠뜨리지 않고 모두 골라낸다. 오늘, 어제 같은 시간 말도 명사로 본다. =AI(&quot;대명사&quot;, 칸)도 나, 너, 우리 같은 대명사를 모두 골라낸다.</li><li>답을 기다리는 동안 칸에는 모래시계 표시가 나온다. 한꺼번에 최대 3개까지 물어본다.</li><li>같은 질문과 같은 칸 내용이면 저장해 둔 답을 쓰기 때문에 다시 계산해도 AI를 또 부르지 않는다. 답은 문서 안에 함께 저장된다.</li><li><b>선택한 AI 칸 다시 묻기</b> 버튼은 고른 AI 칸의 저장된 답을 버리고 새로 묻는다.</li><li>칸 범위를 넘기면 줄 수 200, 열 수 30까지 읽어서 보낸다. 답은 2000자까지만 저장한다.</li><li>=AI(&quot;번역&quot;, 칸), =AI(&quot;요약&quot;, 칸), =AI(&quot;맞춤법&quot;, 칸)처럼 번역, 요약, 맞춤법 고치기를 할 일 칸에 쓸 수 있다.</li></ul><h2>한계와 요령</h2><ul><li>자체 AI는 작아서 표를 최대 60줄, 15열 안팎까지만 보여 준다. API 키를 쓰면 300줄, 30열까지 보여 준다.</li><li>너무 길면 고를 칸을 줄이거나 API 키를 쓰라는 안내가 나온다.</li><li>AI 설정을 하지 않았다면 처음 쓸 때 설정 창이 열린다. AI를 쓸 수 없는 상태에서는 칸에 #AI! 오류가 나온다.</li><li>선택한 곳에 AI 함수가 없으면 그렇다고 알려 준다.</li><li>수치 계산은 AI에게 맡기기보다 SUM 같은 함수를 쓰는 것이 정확하다. AI 답이 맞는지는 직접 확인한다.</li></ul>
+    <div class="pn"><a href="/wiki/p/tools/sheet-formulas/">← Fry Sheet 함수 목록</a><a href="/wiki/p/tools/sheet-charts/">차트와 시각화 →</a></div>
+    <p class="crumb"><a href="/wiki/#tools/sheet-ai">대화형 위키에서 열기 (고치기 · 번역 · 기록)</a></p>
+  </main>
+  <footer class="foot">
+    <span>Created by Frenchfries777 · <a href="/">허브로 가기</a> · <a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">문의</a></span>
+    <span class="ff-copy">© 2026 Frenchfries777 · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></span>
+  </footer>
+</div>
+</body>
+</html>

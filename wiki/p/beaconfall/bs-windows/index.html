@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="copyright" content="© 2026 Frenchfries777. CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/)">
+<title>창과 버튼 - Beaconfall 위키 · Frenchfries777</title>
+<meta name="description" content="모드에서 화면에 창을 띄워 글자를 보이고, 입력을 받고, 버튼을 누르게 할 수 있다.">
+<link rel="canonical" href="https://frenchfries777.com/wiki/p/beaconfall/bs-windows/">
+<meta property="og:title" content="창과 버튼 - Beaconfall 위키 · Frenchfries777"><meta property="og:description" content="모드에서 화면에 창을 띄워 글자를 보이고, 입력을 받고, 버튼을 누르게 할 수 있다."><meta property="og:type" content="article"><meta property="og:url" content="https://frenchfries777.com/wiki/p/beaconfall/bs-windows/"><meta property="og:site_name" content="Frenchfries777">
+<meta name="theme-color" content="#0e0e0e">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/store/theme.js?v=1"></script>
+<link rel="stylesheet" href="/store/store.css?v=2">
+<style>.info{border-collapse:collapse;margin:0 0 14px}.info th{text-align:left;padding:4px 14px 4px 0;color:var(--dim,#a39c8c);vertical-align:top}.info td{padding:4px 0}pre{overflow:auto;padding:12px;border-radius:10px;background:rgba(127,127,127,.12)}.wl{columns:2 260px;gap:24px}.wl a{display:block;margin:2px 0}.crumb{font-size:14px;opacity:.8}.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="/"><img src="/favicon.svg" alt="" width="30" height="30"><span>FRENCHFRIES<b>777</b></span></a>
+    <nav class="nav"><a href="/">Hub</a><a href="/games/">Games</a><a href="/educations/">Educations</a><a href="/tools/">Tools</a><a href="/wiki/p/">Wiki</a></nav>
+  </header>
+  <main>
+    <p class="crumb"><a href="/wiki/p/">위키</a> › Beaconfall</p>
+    <h1>창과 버튼</h1>
+    <table class="info"><tr><th>분류</th><td>모드 / 문법 안내</td></tr><tr><th>모양</th><td>defined window / open window / ui / button</td></tr><tr><th>같이 보기</th><td><b>변수와 글자 값</b>, <b>자주 쓰는 예제</b></td></tr></table><p>모드에서 화면에 창을 띄워 글자를 보이고, 입력을 받고, 버튼을 누르게 할 수 있다.</p><h2>창 만들기 : defined window</h2><p>창은 파일 맨 위쪽에 들여쓰기 없이 <b>먼저 정의</b>해 두고, 이벤트에서 이름으로 연다.</p><pre><code>mod &quot;Shop&quot;
+
+defined window &quot;Shop&quot;:
+    text &quot;\eWelcome to the shop&quot;
+    text &quot;How many?&quot;
+    input &quot;Amount&quot; into {amount}
+    button &quot;Buy&quot; at bottom right color &quot;#2a8f5a&quot;:
+        close window
+        say &quot;You bought {amount}&quot;
+    button &quot;Cancel&quot; at bottom left:
+        close window
+
+on key &quot;B&quot; press:
+    open window &quot;Shop&quot;</code></pre><p>창 안에 쓸 수 있는 줄은 세 가지이다.</p><ul><li><code>text &quot;글&quot;</code> 한 줄 글. 200자까지, 창 하나에 60줄까지. 변수를 <code>{이름}</code>이나 <code>%{이름}%</code>로 넣을 수 있고 색 코드도 먹는다.</li><li><code>input &quot;이름표&quot; into {변수}</code> 입력칸. 사용자가 쓴 값이 그 변수에 들어간다. 20개까지. 변수는 <code>{이름}</code> 또는 <code>{:이름:}</code>이어야 하고 <code>{_이름_}</code>은 쓸 수 없다.</li><li><code>button &quot;글자&quot; at 위치 color &quot;#rrggbb&quot;:</code> 버튼. 40개까지. 위치는 <code>top left</code>, <code>top right</code>, <code>bottom left</code>, <code>bottom right</code>, <code>center</code> 중 하나이고 생략하면 <code>bottom right</code>이다. 색은 생략할 수 있다. 버튼 아래 들여 쓴 줄은 누를 때 실행된다.</li></ul><p>창 안의 첫머리에 색 줄을 쓰면 창의 색이 바뀐다(0.8). 색은 <code>&quot;#rrggbb&quot;</code> 여섯 자리 16진수만 쓴다.</p><ul><li><code>background color &quot;#10161f&quot;</code>: 창 바탕색(기본 #10161f)</li><li><code>border color &quot;#e9d9a4&quot;</code>: 테두리색(테두리 3px, 기본 #e9d9a4)</li><li><code>title color &quot;#e9d9a4&quot;</code>: 제목 글자색(기본 #e9d9a4)</li><li><code>text color &quot;#ffffff&quot;</code>: 본문 글자색</li></ul><pre><code>defined window &quot;Shop&quot;:
+    background color &quot;#10161f&quot;
+    border color &quot;#e9d9a4&quot;
+    title color &quot;#e9d9a4&quot;
+    text color &quot;#ffffff&quot;
+    text &quot;Welcome&quot;</code></pre><p>색 줄은 쓰지 않아도 되고, 쓴 줄만 바뀐다.</p><p>창 이름은 30자까지, 한 모드에 100개까지 만들 수 있다. 창의 줄은 모두 같은 들여쓰기로 쓴다.</p><h2>열고 닫기</h2><ul><li><code>open window &quot;Shop&quot;</code> 창을 연다. 이벤트 안에서 쓴다.</li><li><code>close window</code> 열려 있는 창을 닫는다. 보통 버튼 안에서 쓴다.</li></ul><h2>열려 있는 창 고치기</h2><p>버튼 안에서 창의 입력칸과 버튼을 늘리거나 줄일 수 있다.</p><ul><li><code>add input &quot;Chance&quot; into {pct}</code> 입력칸을 하나 더한다.</li><li><code>remove input &quot;Chance&quot;</code> 이름표로 입력칸을 뺀다.</li><li><code>add button &quot;Extra&quot; at center color &quot;#ffffff&quot;:</code> 아래 줄에 누를 때 할 일을 쓴다.</li><li><code>remove button &quot;Extra&quot;</code> 버튼을 뺀다.</li></ul><pre><code>mod &quot;Mode Switch&quot;
+
+defined window &quot;Mode&quot;:
+    text &quot;Choose a mode&quot;
+    button &quot;Simple&quot; at center:
+        remove input &quot;Percent&quot;
+    button &quot;Percent&quot; at center:
+        add input &quot;Percent&quot; into {pct}
+    button &quot;OK&quot; at bottom right:
+        close window
+        if {pct} is set:
+            say &quot;Percent: {pct}&quot;
+        else:
+            say &quot;Simple&quot;
+
+on key &quot;M&quot; press:
+    open window &quot;Mode&quot;</code></pre><h2>가벼운 화면 : ui, button</h2><p>창을 정의하지 않고 이벤트 안에서 바로 쓰는 간단한 형태도 있다.</p><ul><li><code>ui &quot;제목&quot;:</code> 아래에 <code>text &quot;글&quot;</code>을 줄마다 쓰면 닫기 버튼이 달린 안내창이 뜬다. 12줄까지.</li><li><code>button &quot;글자&quot; at top right:</code> 화면에 버튼 하나를 띄우고, 눌렀을 때 할 일을 아래에 쓴다.</li></ul><pre><code>mod &quot;Help Panel&quot;
+
+on key &quot;H&quot; press:
+    ui &quot;Help&quot;:
+        text &quot;WASD to move&quot;
+        text &quot;Press H to open this&quot;</code></pre><h2>알아 둘 것</h2><ul><li>입력칸에 쓴 값은 변수에 들어가고, <code>chance %{pct}%</code>나 <code>fill ... to %{block}%</code>처럼 변수를 받는 자리에서 그 값을 쓴다.</li><li>같은 이름의 창을 두 번 정의하면 오류가 난다.</li><li>창 정의는 반드시 들여쓰기 없이 <code>defined window &quot;이름&quot;:</code>으로 시작한다. 이벤트 안에서 창을 정의할 수는 없다.</li></ul>
+    <div class="pn"><a href="/wiki/p/beaconfall/bs-world/">← 월드를 바꾸는 명령</a><a href="/wiki/p/beaconfall/bs-define/">모드 정의하기 →</a></div>
+    <p class="crumb"><a href="/wiki/#beaconfall/bs-windows">대화형 위키에서 열기 (고치기 · 번역 · 기록)</a></p>
+  </main>
+  <footer class="foot">
+    <span>Created by Frenchfries777 · <a href="/">허브로 가기</a> · <a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">문의</a></span>
+    <span class="ff-copy">© 2026 Frenchfries777 · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></span>
+  </footer>
+</div>
+</body>
+</html>

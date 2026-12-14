@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="copyright" content="© 2026 Frenchfries777. CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/)">
+<title>이벤트: 언제 실행하나 - Beaconfall 위키 · Frenchfries777</title>
+<meta name="description" content="모드의 규칙은 모두 `on ...:` 같은 이벤트 줄 아래에 쓴다. 이벤트 줄은 &quot;언제&quot;를 정하고, 그 아래 들여 쓴 줄들은 &quot;그때 무엇을 하나&quot;이다. 이벤트 줄은 맨 왼쪽(들여쓰기 없음)에 쓴다.">
+<link rel="canonical" href="https://frenchfries777.com/wiki/p/beaconfall/bs-events/">
+<meta property="og:title" content="이벤트: 언제 실행하나 - Beaconfall 위키 · Frenchfries777"><meta property="og:description" content="모드의 규칙은 모두 `on ...:` 같은 이벤트 줄 아래에 쓴다. 이벤트 줄은 &quot;언제&quot;를 정하고, 그 아래 들여 쓴 줄들은 &quot;그때 무엇을 하나&quot;이다. 이벤트 줄은 맨 왼쪽(들여쓰기 없음)에 쓴다."><meta property="og:type" content="article"><meta property="og:url" content="https://frenchfries777.com/wiki/p/beaconfall/bs-events/"><meta property="og:site_name" content="Frenchfries777">
+<meta name="theme-color" content="#0e0e0e">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/store/theme.js?v=1"></script>
+<link rel="stylesheet" href="/store/store.css?v=2">
+<style>.info{border-collapse:collapse;margin:0 0 14px}.info th{text-align:left;padding:4px 14px 4px 0;color:var(--dim,#a39c8c);vertical-align:top}.info td{padding:4px 0}pre{overflow:auto;padding:12px;border-radius:10px;background:rgba(127,127,127,.12)}.wl{columns:2 260px;gap:24px}.wl a{display:block;margin:2px 0}.crumb{font-size:14px;opacity:.8}.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="/"><img src="/favicon.svg" alt="" width="30" height="30"><span>FRENCHFRIES<b>777</b></span></a>
+    <nav class="nav"><a href="/">Hub</a><a href="/games/">Games</a><a href="/educations/">Educations</a><a href="/tools/">Tools</a><a href="/wiki/p/">Wiki</a></nav>
+  </header>
+  <main>
+    <p class="crumb"><a href="/wiki/p/">위키</a> › Beaconfall</p>
+    <h1>이벤트: 언제 실행하나</h1>
+    <table class="info"><tr><th>분류</th><td>모드 / 문법 안내</td></tr><tr><th>모양</th><td>on 이벤트 이름 (대상):</td></tr><tr><th>같이 보기</th><td><b>조건과 흐름 제어</b>, <b>명령 모음</b></td></tr></table><p>모드의 규칙은 모두 <code>on ...:</code> 같은 <b>이벤트 줄</b> 아래에 쓴다. 이벤트 줄은 &quot;언제&quot;를 정하고, 그 아래 들여 쓴 줄들은 &quot;그때 무엇을 하나&quot;이다. 이벤트 줄은 맨 왼쪽(들여쓰기 없음)에 쓴다.</p><h2>월드와 게임이 시작될 때</h2><ul><li><code>on world generate:</code> 새 월드를 <b>처음 만들 때 한 번</b>만 실행한다. <code>generate</code>, <code>remove all</code>, <code>generate biome</code>처럼 월드를 처음 짜는 명령은 여기서만 먹는다.</li><li><code>on world load:</code> 월드를 불러올 때마다 실행한다.</li><li><code>on game load:</code> 게임이 시작될 때마다 실행한다.</li><li><code>on join:</code> 월드에 들어올 때 실행한다.</li><li><code>on quit:</code> 월드를 나갈 때 실행한다.</li></ul><pre><code>mod &quot;Welcome&quot;
+
+on join:
+    title &quot;Welcome!&quot; for 3 seconds
+    give 3 bread</code></pre><h2>키와 마우스</h2><ul><li><code>on key &quot;F&quot; press:</code> 키를 누를 때. 쓸 수 있는 키는 <code>A</code>~<code>Z</code>, <code>0</code>~<code>9</code>, <code>F1</code>~<code>F12</code>, <code>Space</code>, <code>Control</code>(<code>Ctrl</code>)이다.</li><li><code>on key &quot;Q&quot; or &quot;E&quot; press:</code> 여러 키를 한 번에 쓸 수 있다.</li><li><code>on key &quot;F&quot; press cooldown 5 seconds:</code> 한 번 실행한 뒤 5초 동안은 다시 실행하지 않는다. 연타를 막을 때 쓴다. 0.01초 단위 소수도 되고 3600초까지이다.</li><li><code>on click:</code> 마우스 왼쪽·오른쪽 모두, <code>on left_click:</code> 왼쪽만, <code>on right_click:</code> 오른쪽만. 게임 화면을 누를 때 실행한다.</li><li>이 이벤트 안에서 <code>cancel event</code>를 쓰면 그 키나 클릭이 원래 하던 일(공격, 설치, 이동 등)을 막는다. 꾹 누르고 있어도 계속 막힌다.</li></ul><pre><code>mod &quot;Quick Heal&quot;
+
+on key &quot;H&quot; press:
+    if has 1 bread:
+        remove 1 bread from player inventory
+        heal player 4
+        say &quot;Healed!&quot;</code></pre><h2>채팅 명령</h2><ul><li><code>on command &quot;home&quot;:</code> 채팅에 <code>/home</code>이라고 치면 실행된다. 이름은 영어, 숫자, <code>_</code>, 한글로 20자까지이고 <code>/</code>는 쓰지 않는다. 이 명령은 채팅창에 글로 올라가지 않는다.</li></ul><pre><code>mod &quot;Home Command&quot;
+
+on command &quot;home&quot;:
+    teleport player to spawn
+    say &quot;Welcome home&quot;</code></pre><h2>때가 바뀔 때</h2><ul><li><code>on day:</code> 아침이 되어 낮으로 바뀔 때, <code>on night:</code> 밤으로 바뀔 때 실행한다.</li><li><code>on biome enter:</code> 플레이어가 다른 바이옴으로 들어갈 때 실행한다. <code>on biome enter desert:</code>처럼 바이옴 이름을 쓰면 그 바이옴에 들어갈 때만 실행한다. <code>on biome change:</code>도 같다.</li><li><code>on travel:</code> 다른 월드나 Deep Void로 옮겨 갔을 때 실행한다.</li></ul><pre><code>mod &quot;Night Warning&quot;
+
+on night:
+    title &quot;\cNight falls&quot; for 3 seconds
+
+on biome enter desert:
+    say &quot;The sand is hot here&quot;</code></pre><h2>행동이 일어날 때</h2><p><code>on 동작 대상:</code> 모양이다. 대상은 생략하면 그 동작 전부이다.</p><ul><li><code>on mine:</code> 또는 <code>on mine stone:</code> 돌을 캘 때</li><li><code>on chop:</code> 또는 <code>on chop tree:</code> 나무를 벨 때</li><li><code>on kill wolf:</code> 몬스터를 쓰러뜨릴 때. 몬스터 이름(<code>slime</code>, <code>wolf</code>, <code>golem</code> ...)이나 <code>define mob</code>으로 만든 이름(<code>on kill &quot;Big Slime&quot;:</code>)을 쓴다.</li><li><code>on craft bench:</code> 아이템을 만들 때</li><li><code>on place bench:</code> 설치할 때</li><li><code>on eat bread:</code> 먹을 때</li><li><code>on fish:</code> 낚시로 무언가 낚았을 때</li><li><code>on break tree:</code> 부술 때. 대상은 <code>tree</code>, <code>rock</code>, <code>iron</code>, <code>gold</code>, <code>copper</code>, <code>zinc</code>, 또는 아이템 이름이다. <code>on destroy</code>라고 써도 같다.</li><li><code>on damage:</code> 피해를 입을 때</li><li><code>on die:</code> 쓰러질 때 (<code>on death</code>도 같다), <code>on respawn:</code> 되살아날 때</li><li><code>on roll:</code> 구르기(회피)를 할 때</li><li><code>on spawn:</code> 몬스터나 동물이 생겨날 때. <code>on spawn wolf:</code>처럼 이름을 붙이면 그 이름만 걸린다.</li><li><code>on interaction 대상:</code> <code>define item</code>의 <code>place:</code> 묶음에서 만든 블록, 또는 몹, 아이템을 우클릭으로 건드릴 때</li></ul><p>여러 개는 <code>or</code>로 묶는다.</p><pre><code>mod &quot;Food Log&quot;
+
+on eat bread or wheat:
+    say &quot;Yum&quot;</code></pre><h2>누가 했나 : of 와 by</h2><p>기본적으로 이벤트는 <b>플레이어 본인</b>이 한 일에만 걸린다. (<code>on spawn</code>만 모든 몹에 걸린다.) 다른 대상으로 바꾸려면 <code>of</code>를 쓴다.</p><ul><li><code>on damage of player:</code> 플레이어가 피해를 입을 때</li><li><code>on damage of slime:</code> 슬라임이 피해를 입을 때</li><li><code>of</code>에는 <code>player</code>, <code>monster</code>(모든 몬스터), <code>mob</code>(모든 몹), 이름(<code>wolf</code>, <code>&quot;Big Slime&quot;</code>, 플레이어 이름)을 쓰고, <code>or</code>로 여러 개를 묶을 수 있다.</li><li><code>by</code>를 붙이면 <b>때린 쪽</b>으로 한 번 더 거른다 : <code>on damage of player by slime:</code></li></ul><pre><code>mod &quot;Slime Hunter&quot;
+
+on damage of slime:
+    set variable {victim} to &quot;slime&quot;
+
+on damage of player by slime:
+    chat &quot;A slime hit you!&quot;</code></pre><h2>정해진 시간마다 : every</h2><ul><li><code>every 5 seconds:</code> 5초마다 계속 실행한다. 1~3600초의 자연수만 쓸 수 있다.</li><li><code>every %{n}% seconds:</code> 변수 <code>{n}</code>에 든 초마다 실행한다.</li><li><code>every</code>는 이벤트 줄처럼 맨 왼쪽에 써도 되고, 다른 이벤트 안쪽에 써도 된다. 안쪽에 쓰면 그 이벤트가 일어난 뒤부터 반복한다.</li></ul><pre><code>mod &quot;Tick&quot;
+
+on join:
+    set variable {sec} to 0
+
+every 1 seconds:
+    add 1 to variable {sec}
+    if variable {sec} &gt;= 60:
+        say &quot;One minute passed&quot;
+        reset variable {sec}</code></pre><h2>다른 모드가 보낸 신호 : on signal</h2><p><code>on signal &quot;이름&quot;:</code>은 다른 모드(또는 같은 모드)가 <code>signal send &quot;이름&quot; ...</code>으로 보낸 신호를 받을 때 실행한다. 자세한 것은 <b>모드끼리 소통하기</b>에서 설명한다.</p><h2>한 이벤트에서 알아 둘 것</h2><ul><li>같은 이벤트를 여러 번 써도 된다. 모두 차례로 실행된다.</li><li>이벤트 안에서만 쓰는 변수는 <code>{_이름_}</code>처럼 밑줄로 감싼다. 이벤트가 끝나면 사라진다. <b>변수와 글자 값</b>을 본다.</li></ul>
+    <div class="pn"><a href="/wiki/p/beaconfall/bs-basics/">← BeaconScript 기본 문법</a><a href="/wiki/p/beaconfall/bs-conditions/">조건과 흐름 제어 →</a></div>
+    <p class="crumb"><a href="/wiki/#beaconfall/bs-events">대화형 위키에서 열기 (고치기 · 번역 · 기록)</a></p>
+  </main>
+  <footer class="foot">
+    <span>Created by Frenchfries777 · <a href="/">허브로 가기</a> · <a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">문의</a></span>
+    <span class="ff-copy">© 2026 Frenchfries777 · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></span>
+  </footer>
+</div>
+</body>
+</html>

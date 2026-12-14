@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="copyright" content="© 2026 Frenchfries777. CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/)">
+<title>명령 모음 - Beaconfall 위키 · Frenchfries777</title>
+<meta name="description" content="이벤트 안(들여 쓴 줄)에서 쓸 수 있는 명령이다. 월드의 땅이나 구조물을 바꾸는 명령은 월드를 바꾸는 명령에 따로 모았다.">
+<link rel="canonical" href="https://frenchfries777.com/wiki/p/beaconfall/bs-commands/">
+<meta property="og:title" content="명령 모음 - Beaconfall 위키 · Frenchfries777"><meta property="og:description" content="이벤트 안(들여 쓴 줄)에서 쓸 수 있는 명령이다. 월드의 땅이나 구조물을 바꾸는 명령은 월드를 바꾸는 명령에 따로 모았다."><meta property="og:type" content="article"><meta property="og:url" content="https://frenchfries777.com/wiki/p/beaconfall/bs-commands/"><meta property="og:site_name" content="Frenchfries777">
+<meta name="theme-color" content="#0e0e0e">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/store/theme.js?v=1"></script>
+<link rel="stylesheet" href="/store/store.css?v=2">
+<style>.info{border-collapse:collapse;margin:0 0 14px}.info th{text-align:left;padding:4px 14px 4px 0;color:var(--dim,#a39c8c);vertical-align:top}.info td{padding:4px 0}pre{overflow:auto;padding:12px;border-radius:10px;background:rgba(127,127,127,.12)}.wl{columns:2 260px;gap:24px}.wl a{display:block;margin:2px 0}.crumb{font-size:14px;opacity:.8}.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="/"><img src="/favicon.svg" alt="" width="30" height="30"><span>FRENCHFRIES<b>777</b></span></a>
+    <nav class="nav"><a href="/">Hub</a><a href="/games/">Games</a><a href="/educations/">Educations</a><a href="/tools/">Tools</a><a href="/wiki/p/">Wiki</a></nav>
+  </header>
+  <main>
+    <p class="crumb"><a href="/wiki/p/">위키</a> › Beaconfall</p>
+    <h1>명령 모음</h1>
+    <table class="info"><tr><th>분류</th><td>모드 / 문법 안내</td></tr><tr><th>모양</th><td>이벤트 안에 한 줄씩</td></tr><tr><th>같이 보기</th><td><b>이벤트: 언제 실행하나</b>, <b>월드를 바꾸는 명령</b></td></tr></table><p>이벤트 안(들여 쓴 줄)에서 쓸 수 있는 명령이다. 월드의 땅이나 구조물을 바꾸는 명령은 <b>월드를 바꾸는 명령</b>에 따로 모았다.</p><h2>말과 화면</h2><ul><li><code>say &quot;글&quot;</code>, <code>chat &quot;글&quot;</code> : 채팅창에 나타낸다. 100자까지. 뒤에 <code>to 대상</code>을 붙이면 그 대상에게만 보낸다.</li><li><code>title &quot;글&quot; for 3 seconds</code> : 화면 가운데에 크게 띄운다. 60자까지, 1~10초이다.</li><li><code>broadcast &quot;글&quot;</code> : 모두에게 보낸다. 100자까지.</li><li><code>play sound &quot;my_song&quot;</code> : 모드 폴더 <code>sounds</code>에 넣은 파일을 이름(확장자 없이)으로 튼다. 게임 소리를 바꾸는 이름(<code>hit</code>, <code>swing</code> 등)이 아닌 이름만 쓴다.</li><li><code>play sound click</code> : 소리를 낸다. <code>click</code>, <code>hurt</code>, <code>swing</code>, <code>bow</code>, <code>hit</code>, <code>break</code> 중 하나이다. <code>to 대상</code>도 쓸 수 있다.</li></ul><p>대상 자리에는 <code>player</code>, 플레이어 이름, 몬스터 이름 등을 쓰고, <code>or</code>로 여섯 개까지 이을 수 있다. 플레이어 이름을 쓰면 그 사람에게만 간다.</p><pre><code>mod &quot;Messages&quot;
+
+on join:
+    say &quot;Hello&quot; to player
+    title &quot;Welcome&quot; for 3 seconds
+    play sound click
+    broadcast &quot;A new player joined&quot;</code></pre><h2>아이템</h2><ul><li><code>give 3 iron</code> : 아이템을 준다. 개수는 1~9999이고, 생략하면 1개이다.</li><li><code>give 3 iron to player inventory 2</code> : 인벤토리 2번 칸(1~7)에 넣는다.</li><li><code>give 1 axe_log to Bob</code> : 플레이어 Bob에게 준다.</li><li><code>remove 2 iron from player inventory</code> : 인벤토리에서 뺀다. 개수 자리에 <code>all</code>을 쓰면 전부 뺀다. <code>clear</code>도 같다.</li><li>정의한 아이템은 따옴표로 쓴다 : <code>give 1 &quot;Magic Wand&quot;</code></li></ul><p>아이템 이름은 영어 이름(<code>iron</code>, <code>axe_log</code>, <code>bread</code>)이나 게임 안에서 보이는 한글 이름(<code>철</code>, <code>통나무 도끼</code>)을 쓴다. 모르면 틀리게 썼을 때 오류 메시지가 가까운 이름을 알려 준다.</p><h2>체력과 효과</h2><ul><li><code>heal player 4</code> : 체력을 채운다. 1~100이다.</li><li><code>damage player 3</code> : 피해를 준다. 1~100이다.</li><li><code>give effect speed 30 seconds</code> : 효과를 준다. <code>speed</code>, <code>strength</code>, <code>defense</code>, <code>regen</code>, <code>haste</code>, <code>breath</code>, <code>night</code>, <code>stun</code>이고 1~86400초이다. <code>to 대상</code>을 붙일 수 있고, 몬스터에게는 <code>stun</code>만 먹는다.</li></ul><h2>시간과 날씨</h2><ul><li><code>set time day</code> : <code>day</code>, <code>night</code>, <code>noon</code>, <code>midnight</code>, <code>sunrise</code>, <code>sunset</code> 또는 0~23의 숫자이다.</li><li><code>set weather rain</code> : <code>clear</code>, <code>rain</code>, <code>storm</code>이다.</li></ul><h2>기다리기와 멈추기</h2><ul><li><code>wait 3 seconds</code> 3초 기다렸다가 <b>같은 묶음의 나머지 줄</b>을 이어서 실행한다. 0.1~3600초이다. 월드를 나가면 기다리던 줄은 사라진다.</li><li><code>stop</code> 이 이벤트를 여기서 끝낸다. 아래 줄은 실행되지 않는다.</li></ul><pre><code>mod &quot;Delayed Gift&quot;
+
+on join:
+    say &quot;A gift is coming...&quot;
+    wait 5 seconds
+    give 1 bread
+    say &quot;Here you go&quot;
+
+on key &quot;G&quot; press:
+    if inventory is full:
+        say &quot;Your bag is full&quot;
+        stop
+    give 1 stone</code></pre><p><code>wait</code>는 안쪽 묶음(<code>if</code>, <code>chance</code> 아래) 안에서 쓰면 그 묶음의 나머지만 늦춘다.</p><h2>화면에 계속 보이는 글</h2><ul><li><code>hud &quot;Coins: {coins}&quot; at top right</code> 화면 구석에 글을 계속 보여 준다. 글 안의 <code>{변수}</code> 값이 바뀌면 같이 바뀐다. 위치는 <code>top left</code>, <code>top right</code>, <code>bottom left</code>, <code>bottom right</code>, <code>center</code>이고 생략하면 <code>top left</code>이다. 같은 위치에 다시 쓰면 글이 바뀐다.</li><li><code>hud clear at top right</code> 그 위치의 글을 지운다. <code>hud clear</code>는 이 모드가 만든 글을 모두 지운다.</li></ul><pre><code>mod &quot;Coin Hud&quot;
+
+on join:
+    set variable {coins} to 0
+    hud &quot;Coins: {coins}&quot; at top right
+
+on mine:
+    add 1 to variable {coins}</code></pre><h2>이동</h2><ul><li><code>teleport player to spawn</code> : 시작 지점으로</li><li><code>teleport player to 100 -50</code> : 좌표(x z)로</li><li><code>teleport wolf to player</code> : 몬스터를 플레이어 옆으로</li><li><code>travel to main world</code>, <code>travel to world &quot;Deep Void&quot;</code> : 다른 월드로 이동한다.</li></ul><h2>몬스터와 설치</h2><ul><li><code>spawn wolf 3 times near player</code> : 몬스터를 소환한다. 1~100마리, <code>near spawn</code>이나 <code>near player</code>로 위치를 고른다.</li><li><code>spawn &quot;Big Slime&quot;</code> : 정의한 몬스터는 따옴표로 쓴다.</li><li><code>kill all wolf</code> : 그 몬스터를 모두 없앤다. 보스는 <code>bwolf</code>처럼 이름을 직접 쓴 경우에만 없앤다. <code>kill all monster</code>는 보스를 뺀 모든 몬스터이다. 범위를 줄이려면 <code>kill all wolf in 30 blocks of player</code>처럼 쓴다(<code>of spawn</code>도 된다). 아이템은 떨어지지 않는다.</li><li><code>set slime hp 50</code> : 그 몬스터의 지금 체력을 정한다. <code>set wolf hp 20 in 30 blocks of player</code>로 범위도 줄일 수 있다. 정의한 몬스터는 <code>set &quot;Big Slime&quot; hp 80</code>처럼 쓴다.</li><li><code>place bench near player</code> : 설치물을 가까이에 놓는다.</li><li><code>remove trees in 20 blocks of player</code> : 주변의 나무나 바위(<code>rocks</code>)를 지운다. 1~60칸이다.</li></ul><h2>흐름</h2><ul><li><code>loop 5 times:</code> 아래 줄을 5번 되풀이한다. 1~100000번이다.</li><li><code>chance 30%:</code> 30% 확률로 아래 줄을 실행한다.</li><li><code>every 10 seconds:</code> 이벤트 안에서 쓰면 그 시점부터 10초마다 반복한다.</li><li><code>cancel event</code> : <code>on key</code>, <code>on click</code>이 원래 하던 일을 막는다.</li><li><code>disable collision of tree</code>, <code>enable collision of rock</code> : 나무, 바위, 광석, 물, 블록 또는 아이템에 닿는지를 끄거나 켠다.</li></ul><h2>제작법 바꾸기</h2><p><code>set recipe 아이템 to 재료 개수, 재료 개수</code> 이미 있는 아이템의 작업대 제작법을 바꾼다. 재료는 모두 합쳐 7칸까지이다. 모드를 끄면 원래 제작법으로 돌아온다.</p><pre><code>mod &quot;Cheap Swords&quot;
+
+on world load:
+    set recipe sword_iron to iron 2, stick 1</code></pre><h2>아이템 값 바꾸기</h2><p>이벤트 안에서 <code>set 아이템 항목 값</code>으로 아이템 값을 바꾼다. 항목은 <code>damage</code>(0~100), <code>speed</code>(공격 간격 0.05~5초), <code>name</code>(따옴표 글자)이다.</p><pre><code>mod &quot;Buffed Swords&quot;
+
+on world load:
+    set sword_iron damage 12
+    set sword_iron name &quot;Big Sword&quot;</code></pre><h2>예제 : 확률로 보상</h2><pre><code>mod &quot;Lucky Mine&quot;
+
+on mine:
+    chance 20%:
+        give 1 iron
+        say &quot;\eLucky!&quot;</code></pre>
+    <div class="pn"><a href="/wiki/p/beaconfall/bs-variables/">← 변수와 글자 값</a><a href="/wiki/p/beaconfall/bs-world/">월드를 바꾸는 명령 →</a></div>
+    <p class="crumb"><a href="/wiki/#beaconfall/bs-commands">대화형 위키에서 열기 (고치기 · 번역 · 기록)</a></p>
+  </main>
+  <footer class="foot">
+    <span>Created by Frenchfries777 · <a href="/">허브로 가기</a> · <a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">문의</a></span>
+    <span class="ff-copy">© 2026 Frenchfries777 · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="copyright" content="© 2026 Frenchfries777. CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/)">
+<title>모드 정의하기 - Beaconfall 위키 · Frenchfries777</title>
+<meta name="description" content="`define`은 게임에 없는 새 몹, 아이템, 광석, 구조물, 월드, 바이옴을 만든다. 맨 왼쪽에 쓰고, 속성은 아래에 들여 쓴다. 이름은 따옴표 안에 20자까지이다. 만든 것을 다른 줄에서 쓸 때도 `&quot;Big Slime&quot;`처럼 따옴표로 쓴다.">
+<link rel="canonical" href="https://frenchfries777.com/wiki/p/beaconfall/bs-define/">
+<meta property="og:title" content="모드 정의하기 - Beaconfall 위키 · Frenchfries777"><meta property="og:description" content="`define`은 게임에 없는 새 몹, 아이템, 광석, 구조물, 월드, 바이옴을 만든다. 맨 왼쪽에 쓰고, 속성은 아래에 들여 쓴다. 이름은 따옴표 안에 20자까지이다. 만든 것을 다른 줄에서 쓸 때도 `&quot;Big Slime&quot;`처럼 따옴표로 쓴다."><meta property="og:type" content="article"><meta property="og:url" content="https://frenchfries777.com/wiki/p/beaconfall/bs-define/"><meta property="og:site_name" content="Frenchfries777">
+<meta name="theme-color" content="#0e0e0e">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/store/theme.js?v=1"></script>
+<link rel="stylesheet" href="/store/store.css?v=2">
+<style>.info{border-collapse:collapse;margin:0 0 14px}.info th{text-align:left;padding:4px 14px 4px 0;color:var(--dim,#a39c8c);vertical-align:top}.info td{padding:4px 0}pre{overflow:auto;padding:12px;border-radius:10px;background:rgba(127,127,127,.12)}.wl{columns:2 260px;gap:24px}.wl a{display:block;margin:2px 0}.crumb{font-size:14px;opacity:.8}.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="/"><img src="/favicon.svg" alt="" width="30" height="30"><span>FRENCHFRIES<b>777</b></span></a>
+    <nav class="nav"><a href="/">Hub</a><a href="/games/">Games</a><a href="/educations/">Educations</a><a href="/tools/">Tools</a><a href="/wiki/p/">Wiki</a></nav>
+  </header>
+  <main>
+    <p class="crumb"><a href="/wiki/p/">위키</a> › Beaconfall</p>
+    <h1>모드 정의하기</h1>
+    <table class="info"><tr><th>분류</th><td>모드 / 문법 안내</td></tr><tr><th>모양</th><td>define 종류 &quot;이름&quot;:</td></tr><tr><th>같이 보기</th><td><b>월드를 바꾸는 명령</b>, <b>BeaconScript 기본 문법</b></td></tr></table><p><code>define</code>은 게임에 없는 새 몹, 아이템, 광석, 구조물, 월드, 바이옴을 만든다. 맨 왼쪽에 쓰고, 속성은 아래에 들여 쓴다. 이름은 따옴표 안에 20자까지이다. 만든 것을 다른 줄에서 쓸 때도 <code>&quot;Big Slime&quot;</code>처럼 따옴표로 쓴다.</p><h2>define mob : 몬스터</h2><pre><code>mod &quot;Big Slime Mod&quot;
+
+define mob &quot;Big Slime&quot;:
+    base slime
+    image: &quot;slime&quot;
+    hp 60
+    dmg 8
+    speed 0.8
+    color &quot;#55aa55&quot;
+    drop iron 1 3
+    hostile: player
+    spawn:
+        natural_spawnable: true
+        biome: forest, jungle
+        max_spawn_count: 10</code></pre><ul><li><code>base</code> 바탕이 되는 기존 몬스터이다. 꼭 필요하다.</li><li><code>image: &quot;이름&quot;</code> 그림이다. 꼭 필요하다. 모드에 넣은 PNG 이름이나 게임 안의 몹 이름을 쓴다.</li><li><code>hp</code>, <code>dmg</code>, <code>speed</code> 체력, 공격력, 이동 속도</li><li><code>color &quot;#rrggbb&quot;</code> 색을 바꾼다.</li><li><code>drop 아이템 최소 최대</code> 쓰러뜨렸을 때 얻는 것이다. 50줄까지 쓸 수 있다.</li><li><code>hostile: player, wolf</code> 공격하는 대상이다. <code>player</code>, <code>monster</code>, 몬스터 이름을 쓴다. 10개까지.</li><li><code>spawn:</code> 묶음의 <code>natural_spawnable</code>을 켜면 <code>biome:</code> 줄이 꼭 필요하다. 바이옴은 <code>start</code>, <code>forest</code>, <code>desert</code>, <code>volcano</code>, <code>jungle</code>, <code>mesa</code>, <code>rock</code>, <code>mangrove</code>, <code>ice</code>이다.</li></ul><h2>define item : 아이템</h2><pre><code>mod &quot;Magic Wand&quot;
+
+define item &quot;Magic Wand&quot;:
+    base stick
+    image: &quot;magic_wand&quot;
+    recipe iron 2, stick 1
+    weapon:
+        weaponable: true
+        item_damage: 14
+        item_attack_speed: 0.4
+        rune: fire</code></pre><ul><li><code>base</code> 바탕 아이템이다. 꼭 필요하다.</li><li><code>image: &quot;이름&quot;</code> 꼭 필요하다.</li><li><code>recipe 재료 개수, 재료 개수</code> 만드는 법이다. 재료 칸은 1~7개이고, 한 재료는 1~7개까지 쓴다. <code>makes 3</code>으로 한 번에 나오는 개수(1~999)를 정한다.</li><li><code>eatable: true</code>와 <code>heal 4</code> 먹을 수 있게 한다. 회복량은 0~16이다 (2 = 하트 1칸).</li><li><code>wearable: head</code>처럼 입는 칸을 정한다. <code>head</code>, <code>chest</code>, <code>legs</code>, <code>feet</code>, <code>bag</code>을 쓴다.</li><li><b>묶음으로 쓰는 속성</b></li><li><code>weapon:</code> 무기 : <code>weaponable</code>, <code>item_damage</code>(0~10000), <code>item_attack_speed</code>(0.05~600), <code>rune</code>(<code>fire</code>, <code>ice</code>, <code>venom</code>, <code>life</code>)</li><li><code>place:</code> 설치물 : <code>placeable</code>, <code>placed_image: &quot;그림&quot;</code>, <code>destroy_time</code>(0.1~600), <code>destroy_tool</code>, <code>interaction:</code>(우클릭했을 때 할 일을 아래에 쓴다)</li><li><code>tool:</code> 도구 : <code>toolable</code>, <code>max_damage</code>, <code>destroy_time</code>, <code>quick_destroy_blocks</code>(<code>-axe</code>, <code>-pickaxe</code>)</li><li>설치할 수 있는 아이템(<code>placeable: true</code>)은 <code>placed_image</code>도 필요하다.</li></ul><h2>define ore : 광석</h2><pre><code>mod &quot;Ruby&quot;
+
+define ore &quot;Ruby&quot;:
+    base gold
+    color &quot;#c0392b&quot;
+    drop gold 1 2
+    biome desert, mesa
+    chance 30</code></pre><ul><li><code>base</code>는 <code>iron</code>, <code>gold</code>, <code>copper</code>, <code>zinc</code> 중 하나이다.</li><li><code>chance</code>는 1~100이다.</li></ul><h2>define structure : 구조물</h2><p>블록을 칸마다 적어서 만든다.</p><pre><code>mod &quot;Pillar&quot;
+
+define structure &quot;Pillar&quot;:
+    block stone 0 0
+    block stone 0 1
+    block stone 0 2</code></pre><ul><li><code>block 아이템 x y</code> 위치는 중심에서 -60~60칸이고, 2000개까지 쓴다.</li><li>만든 구조물은 <code>build &quot;Pillar&quot; near player</code>나 <code>generate &quot;Pillar&quot;</code>로 놓는다.</li></ul><h2>define world : 월드</h2><p><code>seed: 123</code>처럼 시드 숫자를 쓰면 그 시드의 월드를 만든다. <code>travel to world &quot;이름&quot;</code>으로 이동한다.</p><h2>define biome : 바이옴</h2><pre><code>mod &quot;Cherry Land&quot;
+
+define biome &quot;Cherry Land&quot;:
+    base forest
+    ground &quot;#ffb7c5&quot;
+    sand &quot;#f5e6c8&quot;
+    rock &quot;#8a8a8a&quot;
+    trees forest
+    music: spring
+    mob wolf max 4 rate 6
+    effect speed
+    structure &quot;Pillar&quot; 2
+    size 800</code></pre><ul><li><code>base</code> 바탕 바이옴이다. 꼭 필요하다.</li><li><code>ground</code>, <code>sand</code>, <code>rock</code> 땅, 모래, 바위 색이다.</li><li><code>trees</code> 나무 모양을 어느 바이옴에서 가져올지 정한다. <code>none</code>이면 나무가 없다.</li><li><code>music</code> 배경음악이다. <code>spring</code>, <code>summer</code>, <code>autumn</code>, <code>winter</code>, <code>desert</code>, <code>volcano</code>, <code>jungle</code>, <code>ice</code>, <code>night</code>, <code>battle</code>, <code>rain</code>, <code>storm</code></li><li><code>mob 몬스터 max 4 rate 6</code> 나오는 몬스터와 수, 빈도이다.</li><li><code>effect</code> 들어가면 받는 효과이다.</li><li><code>structure &quot;이름&quot; 개수</code> 바이옴에 놓는 구조물이다.</li><li><code>size</code> 크기이다. 200~3000.</li></ul><p>만든 바이옴은 <code>generate biome &quot;Cherry Land&quot; 2 times</code>로 월드에 만들거나 <code>fill ... to paint &quot;Cherry Land&quot;</code>로 칠한다.</p><h2>같이 보기 : 이름 바꾸기</h2><p><code>rename:</code> 아래에 <code>log = &quot;나무&quot;</code>처럼 쓰면 아이템의 보이는 이름을 바꾼다.</p><pre><code>mod &quot;Rename&quot;
+
+rename:
+    log = &quot;Wood&quot;
+    stone = &quot;Pebble&quot;</code></pre>
+    <div class="pn"><a href="/wiki/p/beaconfall/bs-windows/">← 창과 버튼</a><a href="/wiki/p/beaconfall/bs-mods-talk/">모드끼리 소통하기 →</a></div>
+    <p class="crumb"><a href="/wiki/#beaconfall/bs-define">대화형 위키에서 열기 (고치기 · 번역 · 기록)</a></p>
+  </main>
+  <footer class="foot">
+    <span>Created by Frenchfries777 · <a href="/">허브로 가기</a> · <a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">문의</a></span>
+    <span class="ff-copy">© 2026 Frenchfries777 · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></span>
+  </footer>
+</div>
+</body>
+</html>

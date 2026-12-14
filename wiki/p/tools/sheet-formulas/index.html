@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="copyright" content="© 2026 Frenchfries777. CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/)">
+<title>Fry Sheet 함수 목록 - Tools 위키 · Frenchfries777</title>
+<meta name="description" content="수식은 등호로 시작한다. 예를 들어 =SUM(B2:B10) 이다. 함수 이름은 대문자와 소문자를 가리지 않는다. 아래는 Fry Sheet에서 실제로 쓸 수 있는 이름이다.">
+<link rel="canonical" href="https://frenchfries777.com/wiki/p/tools/sheet-formulas/">
+<meta property="og:title" content="Fry Sheet 함수 목록 - Tools 위키 · Frenchfries777"><meta property="og:description" content="수식은 등호로 시작한다. 예를 들어 =SUM(B2:B10) 이다. 함수 이름은 대문자와 소문자를 가리지 않는다. 아래는 Fry Sheet에서 실제로 쓸 수 있는 이름이다."><meta property="og:type" content="article"><meta property="og:url" content="https://frenchfries777.com/wiki/p/tools/sheet-formulas/"><meta property="og:site_name" content="Frenchfries777">
+<meta name="theme-color" content="#0e0e0e">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/store/theme.js?v=1"></script>
+<link rel="stylesheet" href="/store/store.css?v=2">
+<style>.info{border-collapse:collapse;margin:0 0 14px}.info th{text-align:left;padding:4px 14px 4px 0;color:var(--dim,#a39c8c);vertical-align:top}.info td{padding:4px 0}pre{overflow:auto;padding:12px;border-radius:10px;background:rgba(127,127,127,.12)}.wl{columns:2 260px;gap:24px}.wl a{display:block;margin:2px 0}.crumb{font-size:14px;opacity:.8}.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="/"><img src="/favicon.svg" alt="" width="30" height="30"><span>FRENCHFRIES<b>777</b></span></a>
+    <nav class="nav"><a href="/">Hub</a><a href="/games/">Games</a><a href="/educations/">Educations</a><a href="/tools/">Tools</a><a href="/wiki/p/">Wiki</a></nav>
+  </header>
+  <main>
+    <p class="crumb"><a href="/wiki/p/">위키</a> › Tools</p>
+    <h1>Fry Sheet 함수 목록</h1>
+    <table class="info"><tr><th>지원 함수</th><td>190개 이상</td></tr><tr><th>시작</th><td>칸에 등호(=)를 쓴다</td></tr><tr><th>인수 구분</th><td>쉼표 (세미콜론도 쉼표로 읽는다)</td></tr><tr><th>확인 방법</th><td>리본의 함수 넣기 창에서 검색</td></tr><tr><th>최근 추가</th><td>배열 함수(FILTER, SORT 등), 삼각·통계·재무 함수 약 70개, CONVERT</td></tr></table><p>수식은 등호로 시작한다. 예를 들어 =SUM(B2:B10) 이다. 함수 이름은 대문자와 소문자를 가리지 않는다. 아래는 Fry Sheet에서 실제로 쓸 수 있는 이름이다.</p><h2>연산자와 참조</h2><ul><li>사칙연산 + - * / , 거듭제곱 ^ , 글자 잇기 &amp; , 퍼센트 % 를 쓴다.</li><li>비교에는 등호와 대소 부등호, 같지 않음 연산자를 쓴다.</li><li>절대 참조는 $A$1 모양이고, 범위는 A1:B5, 열 전체는 A:A 모양이다.</li><li>다른 시트는 시트이름!A1 모양이다.</li><li>중괄호 {1,2,3} 으로 값 목록을 직접 쓸 수 있다.</li><li>범위끼리 계산(=A2:A9*2)과 범위를 받은 IF, IFERROR는 결과가 옆과 아래 칸으로 넘쳐 채워진다.</li><li>오류 값은 #DIV/0!, #VALUE!, #REF!, #NAME?, #N/A, #NUM!, #ERROR!, #CYCLE!(칸이 서로를 돌며 가리킴), #AI!(AI 함수 실패), #SPILL!(결과가 넘쳐 채울 자리가 막힘)이다.</li></ul><h2>수학과 통계</h2><ul><li>합과 개수 : SUM, PRODUCT, COUNT, COUNTA, COUNTBLANK, SUMPRODUCT</li><li>평균과 분포 : AVERAGE, MEDIAN, MODE, STDEV, STDEV.S, STDEVP, STDEV.P, VAR, VAR.S</li><li>최대·최소·순위 : MIN, MAX, LARGE, SMALL, RANK, RANK.EQ</li><li>올림·내림 : ROUND, ROUNDUP, ROUNDDOWN, TRUNC, INT</li><li>수 계산 : ABS, SQRT, POWER, MOD, SIGN, EXP, LN, LOG, LOG10</li><li>상수와 무작위 : PI, RAND, RANDBETWEEN</li><li>삼각·수 계산 추가 : SIN, COS, TAN, ASIN, ACOS, ATAN, ATAN2, SINH, COSH, TANH, FACT, COMBIN, PERMUT, GCD, LCM</li><li>통계 추가 : MAXIFS, MINIFS, PERCENTILE, QUARTILE, CORREL, SLOPE, INTERCEPT, RSQ, FORECAST, GEOMEAN, HARMEAN, 정규분포(NORM.DIST, NORM.INV, NORM.S.DIST, NORM.S.INV), BINOM.DIST, POISSON.DIST, STANDARDIZE, COUNTUNIQUE 등</li></ul><h2>조건 집계</h2><ul><li>COUNTIF, COUNTIFS, SUMIF, SUMIFS, AVERAGEIF, AVERAGEIFS</li><li>조건에는 &quot;&gt;=60&quot; 같은 비교 글자와 * ? 같은 대체 문자를 쓸 수 있다.</li></ul><h2>논리</h2><ul><li>IF, IFS, IFERROR, IFNA, SWITCH</li><li>AND, OR, XOR, NOT, TRUE, FALSE</li><li>ISBLANK, ISNUMBER, ISTEXT, ISERROR, ISNA, ISERR, N, T</li></ul><h2>글자</h2><ul><li>길이와 자르기 : LEN, LEFT, RIGHT, MID</li><li>모양 바꾸기 : UPPER, LOWER, PROPER, TRIM</li><li>잇기 : CONCAT, CONCATENATE, TEXTJOIN</li><li>찾고 바꾸기 : FIND, SEARCH, SUBSTITUTE, REPLACE</li><li>기타 : REPT, EXACT, VALUE, TEXT, CHAR</li><li>추가 : TEXTBEFORE, TEXTAFTER, TEXTSPLIT, NUMBERVALUE, UNICHAR</li></ul><h2>찾기와 참조</h2><ul><li>VLOOKUP, HLOOKUP, XLOOKUP, LOOKUP, INDEX, MATCH, CHOOSE</li><li>ROW, COLUMN, ROWS, COLUMNS</li></ul><h2>날짜</h2><ul><li>TODAY, NOW (오늘 날짜, 지금 날짜와 시각)</li><li>DATE, DATEDIF 등 날짜 함수가 추가되었다. 이름은 함수 넣기 창에서 찾아볼 수 있다.</li><li>EOMONTH, WORKDAY, NETWORKDAYS, WEEKNUM, DATEVALUE도 쓸 수 있다.</li></ul><h2>재무</h2><ul><li>PMT, FV, PV, NPER, NPV, IRR, SLN</li></ul><h2>배열 함수와 넘쳐 채우기</h2><ul><li>FILTER, SORT, SORTBY, UNIQUE, SEQUENCE, TRANSPOSE, VSTACK, HSTACK, TEXTSPLIT</li><li>결과가 여러 칸이면 옆과 아래 칸으로 넘쳐 채워진다. 채울 자리가 막혀 있으면 #SPILL! 오류가 난다.</li><li>넘친 칸을 고르면 점선 테두리가 보이고 수식 입력줄에는 원래 수식이 나온다.</li><li>예 : =FILTER(A2:B20, B2:B20&gt;=60), =SORT(A2:A20), =SEQUENCE(5)</li></ul><h2>단위 변환</h2><ul><li>CONVERT(값, &quot;원래 단위&quot;, &quot;바꿀 단위&quot;) 모양이고 엑셀의 단위 이름을 쓴다. 단위 이름은 대문자와 소문자를 가려서 쓰고, cm, km, mg, ml처럼 접두어가 붙은 단위도 된다.</li><li>길이, 무게, 온도, 부피, 넓이, 속도, 시간, 데이터 용량 등을 바꿀 수 있다. 말로 쓴 단위 변환은 Fry Sheet AI 문서의 AI 계산 탭에서 바로 계산한다.</li></ul><h2>AI</h2><ul><li>AI(&quot;할 일&quot;, 칸, ...) : AI가 칸 내용을 보고 답을 채운다. 자세한 내용은 Fry Sheet AI 문서에 있다.</li></ul><h2>함수 넣기 창</h2><ul><li>리본의 <b>함수</b> 버튼을 누르면 <b>함수 찾기</b> 칸이 있는 목록이 열린다. 이름이나 한국어 설명(예: 합계)으로 검색한다.</li><li>이 목록에는 자주 쓰는 약 60개가 설명과 함께 실려 있고, 위 목록에는 있지만 창에 없는 함수도 있다.</li></ul>
+    <div class="pn"><a href="/wiki/p/tools/sheet-basics/">← Fry Sheet 기본</a><a href="/wiki/p/tools/sheet-ai/">Fry Sheet AI 기능 →</a></div>
+    <p class="crumb"><a href="/wiki/#tools/sheet-formulas">대화형 위키에서 열기 (고치기 · 번역 · 기록)</a></p>
+  </main>
+  <footer class="foot">
+    <span>Created by Frenchfries777 · <a href="/">허브로 가기</a> · <a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">문의</a></span>
+    <span class="ff-copy">© 2026 Frenchfries777 · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></span>
+  </footer>
+</div>
+</body>
+</html>
