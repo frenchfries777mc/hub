@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="copyright" content="© 2026 Frenchfries777. CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/)">
+<title>월드를 바꾸는 명령 - Beaconfall 위키 · Frenchfries777</title>
+<meta name="description" content="땅을 만들고 고치고, 나무와 광석을 놓고, 구조물을 짓는 명령이다. 월드를 바꾸는 명령은 혼자 하는 게임이나 방 주인(호스트)의 화면에서만 실행된다. 방에 들어온 사람의 모드가 월드를 마음대로 바꾸지는 못한다.">
+<link rel="canonical" href="https://frenchfries777.com/wiki/p/beaconfall/bs-world/">
+<meta property="og:title" content="월드를 바꾸는 명령 - Beaconfall 위키 · Frenchfries777"><meta property="og:description" content="땅을 만들고 고치고, 나무와 광석을 놓고, 구조물을 짓는 명령이다. 월드를 바꾸는 명령은 혼자 하는 게임이나 방 주인(호스트)의 화면에서만 실행된다. 방에 들어온 사람의 모드가 월드를 마음대로 바꾸지는 못한다."><meta property="og:type" content="article"><meta property="og:url" content="https://frenchfries777.com/wiki/p/beaconfall/bs-world/"><meta property="og:site_name" content="Frenchfries777">
+<meta name="theme-color" content="#0e0e0e">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/store/theme.js?v=1"></script>
+<link rel="stylesheet" href="/store/store.css?v=2">
+<style>.info{border-collapse:collapse;margin:0 0 14px}.info th{text-align:left;padding:4px 14px 4px 0;color:var(--dim,#a39c8c);vertical-align:top}.info td{padding:4px 0}pre{overflow:auto;padding:12px;border-radius:10px;background:rgba(127,127,127,.12)}.wl{columns:2 260px;gap:24px}.wl a{display:block;margin:2px 0}.crumb{font-size:14px;opacity:.8}.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="/"><img src="/favicon.svg" alt="" width="30" height="30"><span>FRENCHFRIES<b>777</b></span></a>
+    <nav class="nav"><a href="/">Hub</a><a href="/games/">Games</a><a href="/educations/">Educations</a><a href="/tools/">Tools</a><a href="/wiki/p/">Wiki</a></nav>
+  </header>
+  <main>
+    <p class="crumb"><a href="/wiki/p/">위키</a> › Beaconfall</p>
+    <h1>월드를 바꾸는 명령</h1>
+    <table class="info"><tr><th>분류</th><td>모드 / 문법 안내</td></tr><tr><th>모양</th><td>fill / generate / remove all / build / load</td></tr><tr><th>같이 보기</th><td><b>모드 정의하기</b>, <b>창과 버튼</b></td></tr></table><p>땅을 만들고 고치고, 나무와 광석을 놓고, 구조물을 짓는 명령이다. 월드를 바꾸는 명령은 <b>혼자 하는 게임이나 방 주인(호스트)의 화면에서만</b> 실행된다. 방에 들어온 사람의 모드가 월드를 마음대로 바꾸지는 못한다.</p><h2>좌표 읽는 법</h2><ul><li>지도 위 위치는 가로 <code>x</code>, 세로 <code>z</code>이다. 구역은 <code>x1 z1 x2 z2</code>처럼 두 모서리를 쓴다.</li><li><code>fill</code>, <code>generate</code>, <code>build</code>, <code>load</code>에서는 숫자 앞에 <code>~</code>를 붙이거나 음수를 쓰면 <b>캠프(시작 지점)를 기준</b>으로 한 위치이다. <code>~10</code>은 캠프에서 10칸, <code>-50</code>은 캠프에서 -50칸이다.</li><li>변수에 담아 둔 위치를 쓸 수도 있다 : <code>fill %{pos1}% %{pos2}% to land</code> (<code>%{pos1}%</code>은 <code>x z</code> 두 숫자가 든 변수)</li></ul><h2>fill : 구역 채우기</h2><p><code>fill x1 z1 x2 z2 to 무엇</code> 모양이다. 아무 때나(새 월드가 아니어도) 쓸 수 있다.</p><p><b>지형으로 채우기</b></p><ul><li><code>to land</code> 땅, <code>to beach</code> 모래사장, <code>to ocean</code> 바다, <code>to hills</code> 낮은 언덕, <code>to mountain</code> 돌과 광석이 나오는 회색 산</li><li>뒤에 바이옴 이름을 붙이면 그 바이옴의 땅이 된다 : <code>fill 0 0 99 99 to land forest</code></li><li><code>to paint &quot;road&quot;</code>는 높이는 그대로 두고 <b>바이옴 색만 칠한다</b>. 만들어 둔 바이옴 이름은 따옴표로 쓴다.</li><li>가장자리는 주변 지형과 부드럽게 이어진다. 바다는 바깥으로 갈수록 깊어진다.</li></ul><p><b>블록과 자연물로 채우기</b></p><ul><li><code>fill 0 0 9 9 to log</code> 구역에 아이템 블록을 깐다. 정의한 블록은 <code>to &quot;Marble&quot;</code>처럼 따옴표로 쓴다.</li><li><code>to tree</code>, <code>to rock</code>, <code>to ore</code>, <code>to water</code>, <code>to block</code>은 자연물을 흩뿌린다.</li></ul><p><b>꼬리표</b></p><ul><li><code>chance 30%</code> 칸마다 30% 확률로만 채운다 (1~100).</li><li><code>replace land</code> (<code>chance</code> 뒤에 쓴다) 지정한 지형일 때만 바꾼다. <code>ocean</code>(<code>water</code>), <code>land</code>, <code>beach</code>, <code>hills</code>, <code>mountain</code>을 쓴다.</li><li><code>replace stone</code> 블록으로 채울 때는 이미 놓인 그 블록만 바꾼다.</li><li>꼬리표 자리에 변수를 쓸 수 있다 : <code>to %{block}%</code>, <code>chance %{pct}%</code>, <code>replace %{rblock}%</code></li></ul><pre><code>mod &quot;Lake Maker&quot;
+
+on key &quot;L&quot; press:
+    fill ~-20 ~-20 ~20 ~20 to ocean
+    fill ~-5 ~-5 ~5 ~5 to land chance 60%
+    fill ~-30 ~-30 ~30 ~30 to hills chance 25% replace land</code></pre><h2>load : 구역 미리 불러오기</h2><p><code>load x1 z1 x2 z2</code>는 그 구역의 지형을 미리 만들어 둔다.</p><h2>월드를 만들 때만 쓰는 명령</h2><p>다음은 <code>on world generate:</code> 안에서, 새 월드를 <b>처음 만들 때만</b> 먹는다.</p><ul><li><code>generate island</code>, <code>generate mountain</code>, <code>generate forest</code> 큰 지형을 만든다. 뒤에 구역(<code>x1 z1 x2 z2</code>)을 붙일 수 있다.</li><li><code>generate village</code>, <code>generate small_village</code>, <code>generate fossil</code>, <code>generate volcano</code> 게임에 있는 구조물을 놓는다. <code>ruin_forest</code>, <code>mini_desert</code>처럼 바이옴 이름을 붙인 <code>ruin_*</code>, <code>mini_*</code>도 있다.</li><li><code>generate &quot;My House&quot;</code> 직접 정의한 구조물을 놓는다.</li><li><code>generate tree 200</code>, <code>generate iron ~0 ~0 ~100 ~100 50</code> 나무, 바위(<code>rock</code>), 광석(<code>iron</code>, <code>gold</code>, <code>copper</code>, <code>zinc</code>)을 지정한 개수(1~20000, 기본 20)만큼 놓는다. 구역을 쓰지 않으면 월드 전체이다.</li><li><code>generate biome &quot;Swamp&quot; 3 times</code> 정의한 바이옴을 월드에 만든다 (1~30번).</li><li><code>remove all trees</code>, <code>remove all rocks</code>, <code>remove all ores</code>, <code>remove all structures</code> 처음 만들어진 것을 모두 없앤다.</li></ul><pre><code>mod &quot;Empty Start&quot;
+
+on world generate:
+    remove all trees
+    remove all rocks
+    generate island
+    generate tree 50</code></pre><h2>build : 구조물 짓기</h2><p><code>define structure</code>로 정의한 구조물을 짓는다.</p><ul><li><code>build &quot;My House&quot;</code></li><li><code>build &quot;My House&quot; near player</code> 또는 <code>near spawn</code></li><li><code>build &quot;My House&quot; at 100 ~20</code> 좌표를 정해서 짓는다.</li></ul><p>월드를 처음 만들 때는 지형이 다 정해진 다음에 지어진다.</p><h2>구역을 다룰 때 알아 둘 것</h2><ul><li>호스트가 아닌 사람 화면에서는 위 명령이 실행되지 않는다.</li><li>같은 구역에 <code>fill</code>을 여러 번 쓰면 위에서부터 차례로 실행된다.</li></ul>
+    <div class="pn"><a href="/wiki/p/beaconfall/bs-commands/">← 명령 모음</a><a href="/wiki/p/beaconfall/bs-windows/">창과 버튼 →</a></div>
+    <p class="crumb"><a href="/wiki/#beaconfall/bs-world">대화형 위키에서 열기 (고치기 · 번역 · 기록)</a></p>
+  </main>
+  <footer class="foot">
+    <span>Created by Frenchfries777 · <a href="/">허브로 가기</a> · <a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">문의</a></span>
+    <span class="ff-copy">© 2026 Frenchfries777 · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></span>
+  </footer>
+</div>
+</body>
+</html>

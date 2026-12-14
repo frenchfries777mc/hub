@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="copyright" content="© 2026 Frenchfries777. CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/)">
+<title>모드와 BeaconScript 시작하기 - Beaconfall 위키 · Frenchfries777</title>
+<meta name="description" content="Beaconfall은 누구나 모드를 만들어 올리고, 내려받아 적용할 수 있다. 모드는 BeaconScript라는 짧은 글로 쓴다. 영어 문장처럼 한 줄에 명령 하나를 쓰고, 들여쓰기로 안쪽을 나타낸다. 이 문서 묶음은 BeaconScript로 할 수 ">
+<link rel="canonical" href="https://frenchfries777.com/wiki/p/beaconfall/modding/">
+<meta property="og:title" content="모드와 BeaconScript 시작하기 - Beaconfall 위키 · Frenchfries777"><meta property="og:description" content="Beaconfall은 누구나 모드를 만들어 올리고, 내려받아 적용할 수 있다. 모드는 BeaconScript라는 짧은 글로 쓴다. 영어 문장처럼 한 줄에 명령 하나를 쓰고, 들여쓰기로 안쪽을 나타낸다. 이 문서 묶음은 BeaconScript로 할 수 "><meta property="og:type" content="article"><meta property="og:url" content="https://frenchfries777.com/wiki/p/beaconfall/modding/"><meta property="og:site_name" content="Frenchfries777">
+<meta name="theme-color" content="#0e0e0e">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/store/theme.js?v=1"></script>
+<link rel="stylesheet" href="/store/store.css?v=2">
+<style>.info{border-collapse:collapse;margin:0 0 14px}.info th{text-align:left;padding:4px 14px 4px 0;color:var(--dim,#a39c8c);vertical-align:top}.info td{padding:4px 0}pre{overflow:auto;padding:12px;border-radius:10px;background:rgba(127,127,127,.12)}.wl{columns:2 260px;gap:24px}.wl a{display:block;margin:2px 0}.crumb{font-size:14px;opacity:.8}.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="/"><img src="/favicon.svg" alt="" width="30" height="30"><span>FRENCHFRIES<b>777</b></span></a>
+    <nav class="nav"><a href="/">Hub</a><a href="/games/">Games</a><a href="/educations/">Educations</a><a href="/tools/">Tools</a><a href="/wiki/p/">Wiki</a></nav>
+  </header>
+  <main>
+    <p class="crumb"><a href="/wiki/p/">위키</a> › Beaconfall</p>
+    <h1>모드와 BeaconScript 시작하기</h1>
+    <table class="info"><tr><th>분류</th><td>모드 / 문법 안내</td></tr><tr><th>언어</th><td>BeaconScript (비콘스크립트)</td></tr><tr><th>파일</th><td>.bs (글 파일) + PNG·소리 (선택)</td></tr><tr><th>모드 올리는 곳</th><td>Beaconfall 모드 페이지(mods.html)</td></tr><tr><th>같이 보기</th><td><b>BeaconScript 기본 문법</b>, <b>이벤트: 언제 실행하나</b>, <b>자주 쓰는 예제</b></td></tr></table><p>Beaconfall은 누구나 모드를 만들어 올리고, 내려받아 적용할 수 있다. 모드는 <b>BeaconScript</b>라는 짧은 글로 쓴다. 영어 문장처럼 한 줄에 명령 하나를 쓰고, 들여쓰기로 안쪽을 나타낸다. 이 문서 묶음은 BeaconScript로 할 수 있는 일을 처음부터 끝까지 설명한다.</p><h2>모드로 무엇을 할 수 있나</h2><ul><li><b>규칙 만들기</b> : 돌을 캘 때, 몬스터를 쓰러뜨릴 때, 키를 누를 때 같은 순간에 아이템을 주거나 글을 띄우거나 몬스터를 불러낸다.</li><li><b>창과 버튼 만들기</b> : 글자를 입력받는 창, 눌러서 실행하는 버튼을 만든다.</li><li><b>월드를 바꾸는 명령</b> : 땅, 바다, 언덕, 바위산을 칠하고 나무와 광석을 놓고 블록을 깐다.</li><li><b>새것 정의하기</b> : 새 아이템, 몬스터, 광석, 구조물, 월드, 지형(바이옴)을 만든다.</li><li><b>이름과 그림 바꾸기</b> : 아이템 이름을 바꾸고 PNG로 그림과 소리를 바꾼다. 이런 모음을 리소스팩이라고 부른다. 3D 뷰의 블록 그림은 팩 폴더의 <code>blocks3d</code> 폴더에 <code>이름.png</code>(모든 면), <code>이름_top.png</code>(윗면), <code>이름_side.png</code>(옆면)로 넣어 바꾸고, 없으면 기존 <code>blocks</code> 폴더의 그림이 쓰인다(모드의 리소스팩 폴더도 같다, b267).</li></ul><h2>가장 짧은 모드</h2><pre><code>mod &quot;Hello&quot;
+
+on join:
+    say &quot;Hello, explorer!&quot;</code></pre><ul><li>첫 줄은 모드 이름이다.</li><li><code>on join:</code>은 &quot;월드에 들어올 때&quot;라는 뜻이고, 줄 끝의 <code>:</code> 아래에 들여 쓴 줄이 그때 실행된다.</li><li><code>say &quot;...&quot;</code>는 채팅창에 글을 띄운다. 자세한 것은 <b>변수와 글자 값</b>에서 설명한다.</li></ul><h2>모드 올리고 쓰기</h2><ol><li>Beaconfall 모드 페이지에서 올리기를 누르고 <b>폴더</b>를 고른다. 폴더 안의 <code>.bs</code>, PNG, 소리 파일이 한꺼번에 읽힌다.</li><li>읽는 동안 각 파일에 ✓ 또는 ✗가 붙는다. ✗ 옆에는 틀린 줄 번호와 이유가 나온다.</li><li>올리면 모드 목록에 나온다. 마음에 드는 모드는 <b>적용</b>을 눌러 켜고, 끄려면 <b>적용 해제</b>를 누른다.</li><li>게임에서 월드를 열면 적용한 모드가 함께 돌아간다.</li></ol><ul><li>모드 이름은 40자까지, 설명은 120자까지이다. 설명은 파일 맨 위에 <code>mod_description: 설명</code>을 써 두면 올릴 때 칸이 미리 채워진다.</li><li>올린 사람은 자기 모드를 고치고, 버전을 올리고, 내릴 수 있다. 모드 줄의 ⋯ 메뉴에서 신고도 할 수 있다.</li><li>모드마다 적용 수가 보인다. 한 사람이 같은 모드를 처음 적용할 때만 1 늘고, 껐다 켜도 늘지 않는다.</li><li>올리려면 로그인이 필요하다.</li></ul><h2>폴더 모양</h2><ul><li>폴더 안에 <code>mode.bs</code>가 있으면 <b>모드</b>, 없으면 <b>리소스팩</b>이 된다. <code>.bs</code> 파일은 여러 개를 둘 수 있고 모두 합쳐서 읽는다.</li><li><code>logo.png</code>는 모드 로고가 된다.</li><li>그림은 종류별 폴더에 넣는다 : <code>items</code>, <code>blocks</code>, <code>trees</code>, <code>rocks</code>, <code>mobs</code>, <code>animals</code>, <code>people</code>, <code>ui</code>. 파일 이름은 영어, 숫자, <code>_</code>, <code>-</code>만 쓰고 40자까지이다. 그림 하나는 가로세로 128px 이하이고(<code>ui</code>는 700px 이하), 폴더 전체로 900장까지이다. <code>ui</code> 폴더에 넣을 수 있는 이름은 <code>slot</code>, <code>slot_selected</code>, <code>hotbar</code>, <code>equip_bar</code>, <code>clock</code>, <code>button_back</code>, <code>button_stat</code>, <code>craft_window</code>, <code>recipe_list</code>, <code>recipe_row</code>, <code>bag_row</code>, <code>hp_panel</code>, <code>stamina_bar</code>, <code>stamina_fill</code>, <code>window</code>, <code>script_window</code>이다(0.8에서 <code>stamina_bar</code>, <code>stamina_fill</code>, <code>hp_panel</code>, <code>window</code>, <code>script_window</code>, <code>slot_selected</code>, <code>recipe_row</code>가 더해졌다).</li><li>소리는 <code>sounds</code> 폴더에 <code>.mp3</code>, <code>.ogg</code>, <code>.wav</code>로 넣는다. 파일 하나 3MB까지, 모두 합쳐 20MB까지이다.</li><li>폴더 맨 바깥에 아이템 이름(예: <code>iron.png</code>)으로 PNG를 두면 그 아이템 그림이 바뀐다. <code>define item</code>에서 쓰는 그림 이름과 같은 PNG도 여기에 둔다.</li><li>리소스팩 폴더에는 <code>on</code>, <code>set</code> 같은 규칙을 둘 수 없다. 규칙이 필요하면 <code>mode.bs</code>를 넣어 모드로 만든다.</li></ul><h2>모드를 쓰고 시험하는 곳</h2><ul><li><b>Fry Code</b> (Tools 사이트)에는 BeaconScript 편집기가 있다. 색을 입혀 주고, 올리기 전에 문법을 검사하고, 월드에서 바로 시험해 볼 수 있다.</li><li>올릴 때 나오는 오류 안내는 틀린 줄 번호와 이유를 영어로 알려 주고, 비슷한 이름이 있으면 <code>Did you mean ...?</code>로 알려 준다.</li></ul><h2>이 문서 묶음 읽는 순서</h2><ol><li><b>BeaconScript 기본 문법</b> : 줄 모양, 들여쓰기, 이름 쓰는 법</li><li><b>이벤트: 언제 실행하나</b> : <code>on ...:</code> 규칙 전부</li><li><b>조건과 흐름 제어</b> : <code>if</code>, <code>else</code>, <code>chance</code>, <code>loop</code>, <code>every</code></li><li><b>변수와 글자 값</b> : 변수, <code>%값%</code>, 글자 색</li><li><b>명령 모음</b> : 쓸 수 있는 명령 전부</li><li><b>월드를 바꾸는 명령</b> : <code>fill</code>, <code>generate</code>, <code>build</code></li><li><b>창과 화면 버튼</b> : <code>defined window</code>, <code>input</code>, <code>button</code></li><li><b>모드 정의하기</b> : 아이템, 몬스터, 광석, 구조물, 월드, 지형</li><li><b>모드끼리 소통하기</b> : 공유 변수, 신호</li><li><b>자주 쓰는 예제</b> : 그대로 복사해서 쓸 수 있는 모드</li><li><b>자주 나는 오류와 해결</b></li></ol>
+    <div class="pn"><a href="/wiki/p/beaconfall/skin-shop/">← 스킨 상점과 BeaCoin</a><a href="/wiki/p/beaconfall/bs-basics/">BeaconScript 기본 문법 →</a></div>
+    <p class="crumb"><a href="/wiki/#beaconfall/modding">대화형 위키에서 열기 (고치기 · 번역 · 기록)</a></p>
+  </main>
+  <footer class="foot">
+    <span>Created by Frenchfries777 · <a href="/">허브로 가기</a> · <a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">문의</a></span>
+    <span class="ff-copy">© 2026 Frenchfries777 · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></span>
+  </footer>
+</div>
+</body>
+</html>

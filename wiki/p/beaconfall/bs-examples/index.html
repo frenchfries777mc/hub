@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="copyright" content="© 2026 Frenchfries777. CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/)">
+<title>자주 쓰는 예제 - Beaconfall 위키 · Frenchfries777</title>
+<meta name="description" content="모드 만들기 화면이나 Fry Code에 붙여 넣으면 바로 동작하는 예제들이다.">
+<link rel="canonical" href="https://frenchfries777.com/wiki/p/beaconfall/bs-examples/">
+<meta property="og:title" content="자주 쓰는 예제 - Beaconfall 위키 · Frenchfries777"><meta property="og:description" content="모드 만들기 화면이나 Fry Code에 붙여 넣으면 바로 동작하는 예제들이다."><meta property="og:type" content="article"><meta property="og:url" content="https://frenchfries777.com/wiki/p/beaconfall/bs-examples/"><meta property="og:site_name" content="Frenchfries777">
+<meta name="theme-color" content="#0e0e0e">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/store/theme.js?v=1"></script>
+<link rel="stylesheet" href="/store/store.css?v=2">
+<style>.info{border-collapse:collapse;margin:0 0 14px}.info th{text-align:left;padding:4px 14px 4px 0;color:var(--dim,#a39c8c);vertical-align:top}.info td{padding:4px 0}pre{overflow:auto;padding:12px;border-radius:10px;background:rgba(127,127,127,.12)}.wl{columns:2 260px;gap:24px}.wl a{display:block;margin:2px 0}.crumb{font-size:14px;opacity:.8}.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="/"><img src="/favicon.svg" alt="" width="30" height="30"><span>FRENCHFRIES<b>777</b></span></a>
+    <nav class="nav"><a href="/">Hub</a><a href="/games/">Games</a><a href="/educations/">Educations</a><a href="/tools/">Tools</a><a href="/wiki/p/">Wiki</a></nav>
+  </header>
+  <main>
+    <p class="crumb"><a href="/wiki/p/">위키</a> › Beaconfall</p>
+    <h1>자주 쓰는 예제</h1>
+    <table class="info"><tr><th>분류</th><td>모드 / 문법 안내</td></tr><tr><th>모양</th><td>그대로 복사해서 쓸 수 있는 모드</td></tr><tr><th>같이 보기</th><td><b>BeaconScript 기본 문법</b></td></tr></table><p>모드 만들기 화면이나 Fry Code에 붙여 넣으면 바로 동작하는 예제들이다.</p><h2>환영 인사</h2><pre><code>mod &quot;Welcome&quot;
+
+on join:
+    title &quot;Welcome!&quot; for 3 seconds
+    give 3 bread
+    say &quot;Good luck, explorer&quot;</code></pre><h2>돌 세기</h2><pre><code>mod &quot;Stone Count&quot;
+
+on join:
+    set variable {stones} to 0
+
+on mine stone:
+    add 1 to variable {stones}
+    say &quot;Stones: {stones}&quot;
+    if variable {stones} &gt;= 10:
+        title &quot;10 stones!&quot; for 3 seconds
+        give 1 iron
+        reset variable {stones}</code></pre><h2>단축키로 치료</h2><pre><code>mod &quot;Quick Heal&quot;
+
+on key &quot;H&quot; press:
+    if has 1 bread:
+        remove 1 bread from player inventory
+        heal player 4
+        say &quot;\aHealed!&quot;
+    else:
+        say &quot;\cNo bread&quot;</code></pre><h2>몬스터를 잡으면 보상</h2><pre><code>mod &quot;Wolf Bounty&quot;
+
+on kill wolf:
+    give 2 iron
+    chance 10%:
+        give 1 gold
+        title &quot;\eRare drop!&quot; for 2 seconds</code></pre><h2>체력이 낮으면 경고</h2><pre><code>mod &quot;Hp Warning&quot;
+
+on damage of player:
+    if player hp &lt; 4:
+        title &quot;\cDanger!&quot; for 2 seconds
+    else if player hp &lt; 10:
+        say &quot;Careful&quot;</code></pre><h2>1분마다 알림</h2><pre><code>mod &quot;Clock&quot;
+
+on join:
+    set variable {sec} to 0
+
+every 1 seconds:
+    add 1 to variable {sec}
+    if variable {sec} &gt;= 60:
+        say &quot;One minute passed&quot;
+        reset variable {sec}</code></pre><h2>호수 만들기</h2><pre><code>mod &quot;Lake Maker&quot;
+
+on key &quot;L&quot; press:
+    fill ~-20 ~-20 ~20 ~20 to ocean
+    fill ~-5 ~-5 ~5 ~5 to land chance 60%</code></pre><h2>빈 섬으로 시작</h2><pre><code>mod &quot;Empty Start&quot;
+
+on world generate:
+    remove all trees
+    remove all rocks
+    generate island</code></pre>
+    <div class="pn"><a href="/wiki/p/beaconfall/bs-mods-talk/">← 모드끼리 소통하기</a><a href="/wiki/p/beaconfall/bs-errors/">오류가 났을 때 →</a></div>
+    <p class="crumb"><a href="/wiki/#beaconfall/bs-examples">대화형 위키에서 열기 (고치기 · 번역 · 기록)</a></p>
+  </main>
+  <footer class="foot">
+    <span>Created by Frenchfries777 · <a href="/">허브로 가기</a> · <a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">문의</a></span>
+    <span class="ff-copy">© 2026 Frenchfries777 · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></span>
+  </footer>
+</div>
+</body>
+</html>

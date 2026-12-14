@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="copyright" content="© 2026 Frenchfries777. CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/)">
+<title>조건과 흐름 제어 - Beaconfall 위키 · Frenchfries777</title>
+<meta name="description" content="이벤트 안에서 &quot;만약 ~라면&quot;이나 &quot;몇 번 되풀이&quot;를 쓰는 방법이다. 모두 줄 끝에 `:`가 붙고 안쪽 줄을 들여 쓴다.">
+<link rel="canonical" href="https://frenchfries777.com/wiki/p/beaconfall/bs-conditions/">
+<meta property="og:title" content="조건과 흐름 제어 - Beaconfall 위키 · Frenchfries777"><meta property="og:description" content="이벤트 안에서 &quot;만약 ~라면&quot;이나 &quot;몇 번 되풀이&quot;를 쓰는 방법이다. 모두 줄 끝에 `:`가 붙고 안쪽 줄을 들여 쓴다."><meta property="og:type" content="article"><meta property="og:url" content="https://frenchfries777.com/wiki/p/beaconfall/bs-conditions/"><meta property="og:site_name" content="Frenchfries777">
+<meta name="theme-color" content="#0e0e0e">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/store/theme.js?v=1"></script>
+<link rel="stylesheet" href="/store/store.css?v=2">
+<style>.info{border-collapse:collapse;margin:0 0 14px}.info th{text-align:left;padding:4px 14px 4px 0;color:var(--dim,#a39c8c);vertical-align:top}.info td{padding:4px 0}pre{overflow:auto;padding:12px;border-radius:10px;background:rgba(127,127,127,.12)}.wl{columns:2 260px;gap:24px}.wl a{display:block;margin:2px 0}.crumb{font-size:14px;opacity:.8}.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="/"><img src="/favicon.svg" alt="" width="30" height="30"><span>FRENCHFRIES<b>777</b></span></a>
+    <nav class="nav"><a href="/">Hub</a><a href="/games/">Games</a><a href="/educations/">Educations</a><a href="/tools/">Tools</a><a href="/wiki/p/">Wiki</a></nav>
+  </header>
+  <main>
+    <p class="crumb"><a href="/wiki/p/">위키</a> › Beaconfall</p>
+    <h1>조건과 흐름 제어</h1>
+    <table class="info"><tr><th>분류</th><td>모드 / 문법 안내</td></tr><tr><th>모양</th><td>if 조건: / else: / chance N%: / loop N times:</td></tr><tr><th>같이 보기</th><td><b>이벤트: 언제 실행하나</b>, <b>변수와 글자 값</b></td></tr></table><p>이벤트 안에서 &quot;만약 ~라면&quot;이나 &quot;몇 번 되풀이&quot;를 쓰는 방법이다. 모두 줄 끝에 <code>:</code>가 붙고 안쪽 줄을 들여 쓴다.</p><h2>if, else if, else</h2><pre><code>mod &quot;Hp Warning&quot;
+
+on damage of player:
+    if player hp &lt; 4:
+        title &quot;\cDanger!&quot; for 2 seconds
+    else if player hp &lt; 10:
+        say &quot;Careful&quot;
+    else:
+        say &quot;Ouch&quot;</code></pre><ul><li><code>else</code>와 <code>else if</code>는 바로 위 <code>if</code>와 <b>같은 들여쓰기</b>로 그 밑에 붙여 쓴다. 아니면 <code>else has to come right under an if</code> 오류가 난다.</li><li><b>그리고(and)</b> : 조건을 <code>and</code>로 이으면 모두 참일 때만 실행한다. 6개까지 이을 수 있다.</li></ul><pre><code>mod &quot;Safe Rest&quot;
+
+on key &quot;R&quot; press:
+    if weather is clear and time is night and has 1 bread:
+        remove 1 bread from player inventory
+        heal player 4</code></pre><p><code>and</code>와 <code>or</code>를 한 줄에 같이 쓸 수는 없다. 섞어야 하면 <code>if</code> 안에 <code>if</code>를 쓴다.</p><h2>조건 모음</h2><ul><li><b>변수 비교</b> : <code>if variable {coins} &gt;= 10:</code> 비교 기호는 <code>=</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>이고 <code>is</code>, <code>is not</code>도 쓴다. 비교할 값은 숫자나 <code>&quot;글자&quot;</code>이다.</li><li><b>변수가 있나</b> : <code>if {x} is set:</code>, <code>if {x} is not set:</code>. 값을 한 번도 넣지 않았거나 <code>reset variable</code>로 지웠다면 <code>not set</code>이다. <code>variable</code>을 붙여 <code>if variable {x} is set:</code>이라고 써도 된다.</li><li><b>없거나 그 값이면</b> : <code>if {x} is not set or 0:</code> 변수가 없거나 값이 0일 때 참이다. 0 대신 아무 정수를 쓸 수 있다.</li><li><b>플레이어 상태</b> : <code>if player hp &lt; 5:</code> 쓸 수 있는 항목은 다음과 같다.</li><li>숫자 : <code>hp</code>, <code>max hp</code>, <code>x</code>, <code>y</code>, <code>z</code></li><li>글자 : <code>biome</code>, <code>dimension</code>, <code>item</code>(손에 든 아이템), <code>name</code></li><li><b>세계 상태</b> : <code>if world day &gt;= 3:</code> 항목은 <code>day</code>(며칠째), <code>hour</code>(0~23시), <code>players</code>(접속 인원)이다.</li><li>숫자 항목은 변수와도 비교한다 : <code>if player hp &lt; variable {limit}:</code></li><li><b>인벤토리</b> : <code>if has 3 iron:</code> 철을 3개 이상 가졌는지, <code>if has bread:</code>는 1개 이상.</li><li><b>손에 든 것</b> : <code>if axe_log in player_hand:</code>, 아닐 때는 <code>if not axe_log in player_hand:</code></li><li><b>누르는 중</b> : <code>if key &quot;F&quot; press:</code>, <code>if left_click press:</code>, <code>if right_click press:</code>, <code>if click press:</code>. 앞에 <code>not</code>을 붙이면 반대이다.</li><li><b>모드가 켜져 있나</b> : <code>if mod &quot;Other Mod&quot;:</code>, 반대는 <code>if not mod &quot;Other Mod&quot;:</code></li><li><b>날씨</b> : <code>if weather is rain:</code>, <code>if weather is not clear:</code>. 값은 <code>clear</code>, <code>rain</code>, <code>storm</code>이다.</li><li><b>낮과 밤</b> : <code>if time is night:</code>, <code>if time is not day:</code></li><li><b>인벤토리</b> : <code>if inventory is full:</code> 칸이 모두 찼을 때, <code>if inventory is empty:</code> 모두 비었을 때 (<code>is not</code>도 된다)</li><li><b>여럿 중 하나라도</b> : <code>if has 1 iron or has 1 gold:</code> 처럼 <code>or</code>로 이으면 하나만 참이어도 실행한다.</li></ul><p>값을 읽는 조건은 비교만 된다. 예를 들어 <code>player hp</code>는 <code>if player hp = 6:</code>처럼 비교해서 쓴다. 자세한 것은 <b>변수와 글자 값</b>을 본다.</p><h2>확률 : chance</h2><pre><code>mod &quot;Lucky Stone&quot;
+
+on mine stone:
+    chance 20%:
+        give 1 iron
+        say &quot;\6Lucky!&quot;</code></pre><p><code>chance 20%:</code>는 안쪽 줄을 20% 확률로만 실행한다. 0~100까지 쓴다. <code>chance</code> 아래에도 <code>else:</code>를 붙일 수 있다.</p><h2>되풀이 : loop</h2><pre><code>mod &quot;Wolf Pack&quot;
+
+on key &quot;P&quot; press:
+    loop 3 times:
+        spawn wolf near player</code></pre><p><code>loop 3 times:</code>는 안쪽 줄을 3번 되풀이한다. 1~100000번까지 쓴다.</p><h2>일정 시간마다 : every</h2><p><code>every 10 seconds:</code>는 이벤트처럼 쓴다. <b>이벤트: 언제 실행하나</b>를 본다.</p><h2>이벤트를 막기 : cancel event</h2><p><code>on key</code>나 <code>on click</code> 안에서 <code>cancel event</code>를 쓰면 그 입력이 원래 하던 일을 하지 않는다.</p><pre><code>mod &quot;No Space&quot;
+
+on key &quot;Space&quot; press:
+    if axe_log in player_hand:
+        cancel event
+        say &quot;Space is used by the axe now&quot;</code></pre>
+    <div class="pn"><a href="/wiki/p/beaconfall/bs-events/">← 이벤트: 언제 실행하나</a><a href="/wiki/p/beaconfall/bs-variables/">변수와 글자 값 →</a></div>
+    <p class="crumb"><a href="/wiki/#beaconfall/bs-conditions">대화형 위키에서 열기 (고치기 · 번역 · 기록)</a></p>
+  </main>
+  <footer class="foot">
+    <span>Created by Frenchfries777 · <a href="/">허브로 가기</a> · <a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">문의</a></span>
+    <span class="ff-copy">© 2026 Frenchfries777 · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></span>
+  </footer>
+</div>
+</body>
+</html>

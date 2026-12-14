@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="copyright" content="© 2026 Frenchfries777. CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/)">
+<title>보스와 몬스터가 생기는 규칙과 위치 - Beaconfall 위키 · Frenchfries777</title>
+<meta name="description" content="이 문서는 섬과 보스, 몬스터가 생기는 규칙을 정리한다. 섬의 실제 좌표는 월드 시드로 정해져서 월드마다 다르다. 그래서 좌표 대신 규칙과 범위를 적었다.">
+<link rel="canonical" href="https://frenchfries777.com/wiki/p/beaconfall/spawn-rules/">
+<meta property="og:title" content="보스와 몬스터가 생기는 규칙과 위치 - Beaconfall 위키 · Frenchfries777"><meta property="og:description" content="이 문서는 섬과 보스, 몬스터가 생기는 규칙을 정리한다. 섬의 실제 좌표는 월드 시드로 정해져서 월드마다 다르다. 그래서 좌표 대신 규칙과 범위를 적었다."><meta property="og:type" content="article"><meta property="og:url" content="https://frenchfries777.com/wiki/p/beaconfall/spawn-rules/"><meta property="og:site_name" content="Frenchfries777">
+<meta name="theme-color" content="#0e0e0e">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/store/theme.js?v=1"></script>
+<link rel="stylesheet" href="/store/store.css?v=2">
+<style>.info{border-collapse:collapse;margin:0 0 14px}.info th{text-align:left;padding:4px 14px 4px 0;color:var(--dim,#a39c8c);vertical-align:top}.info td{padding:4px 0}pre{overflow:auto;padding:12px;border-radius:10px;background:rgba(127,127,127,.12)}.wl{columns:2 260px;gap:24px}.wl a{display:block;margin:2px 0}.crumb{font-size:14px;opacity:.8}.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="/"><img src="/favicon.svg" alt="" width="30" height="30"><span>FRENCHFRIES<b>777</b></span></a>
+    <nav class="nav"><a href="/">Hub</a><a href="/games/">Games</a><a href="/educations/">Educations</a><a href="/tools/">Tools</a><a href="/wiki/p/">Wiki</a></nav>
+  </header>
+  <main>
+    <p class="crumb"><a href="/wiki/p/">위키</a> › Beaconfall</p>
+    <h1>보스와 몬스터가 생기는 규칙과 위치</h1>
+    <table class="info"><tr><th>세계 크기</th><td>25565 × 25565 픽셀 (타일 16픽셀, 새로 만든 월드. 예전 월드는 21504 × 13312)</td></tr><tr><th>섬 수</th><td>30개 (시작섬 1 + 8종)</td></tr><tr><th>몬스터 생성 간격</th><td>8~14초에 한 번</td></tr><tr><th>일반 몬스터 상한</th><td>2 + 플레이어 수 (숲섬·시작섬 6, 다른 섬 5가 최대)</td></tr><tr><th>보스 생성 조건</th><td>섬 중심 반지름의 약 55% 안에 들어가기</td></tr><tr><th>보스 재등장</th><td>2일 뒤</td></tr><tr><th>하루 길이</th><td>720초 (밤 20시~5시, 1시간 = 30초)</td></tr></table><p>이 문서는 섬과 보스, 몬스터가 생기는 규칙을 정리한다. 섬의 실제 좌표는 월드 시드로 정해져서 월드마다 다르다. 그래서 좌표 대신 규칙과 범위를 적었다.</p><h2>섬 배치</h2><ul><li>새로 만드는 월드는 25565 × 25565 픽셀이다(예전 월드는 21504 × 13312). 시작섬은 지도 한가운데(가로 ±450, 세로 ±300 이내)에 있고, 가로 반지름 1990~2250, 세로 반지름 1210~1380이다.</li><li>나머지 29개 섬은 가로 반지름 약 900~1950, 세로는 가로의 0.62~0.92배이다. 서로 겹치지 않게 놓이고, 자리가 안 나오면 크기를 7%씩 줄여 8번까지 다시 시도한다.</li><li><b>얼음섬 4개는 지도 위쪽 24% 구역(새 월드는 세로 약 6136픽셀 위, 예전 월드는 3195픽셀 위)</b> 에 놓인다. 나머지 섬은 지도 어디든 놓일 수 있다.</li><li>섬 수: 숲 4, 사막 4, 화산 3, 정글 4, 메사 3, 돌 3, 맹그로브 4, 얼음 4, 시작섬 1.</li><li>마을섬은 숲섬 중에서 먼저 고르고(자리가 안 나오면 다른 섬), 해적섬은 시작섬에서 가장 먼 섬(화산섬·마을섬 제외)이다. 두 섬에는 보스가 없다.</li><li>야영지(시작 지점)는 시작섬 남쪽 해안이고, 시작섬의 유적은 섬 북쪽에 있다.</li><li>섬마다 유적이 하나씩 중심 근처에 있고(마을섬·해적섬 제외), 시작섬 말고 다른 섬에는 작은 구조물이 3~5개 더 있다. 화산섬은 한가운데에 화산이 있다.</li><li>거대 신전은 가장 큰 섬부터 최대 3곳(화산섬·마을섬·해적섬 제외)에 생기고, 폐허섬(옛 궁전과 폐허 마을)은 신전이 없는 큰 섬을 먼저 골라 한 곳에 생긴다.</li><li>등대와 부두 짐 구조물은 시작섬과 마을섬을 먼저, 그다음 무작위 섬에 최대 4곳 생긴다.</li><li>지하 던전 입구는 시작섬, 하늘 요새는 시작점에서 3200픽셀 이상 떨어진 하늘의 한 점(가로 1400~(가로 크기−1400), 세로 1200~(세로 크기−1200) 안에서 무작위)이다.</li></ul><h2>섬 보스가 생기는 곳</h2><ul><li>보스는 섬 종류마다 하나씩 정해져 있다: 숲 늑대왕, 사막 거대 전갈, 화산 불꽃 거인, 정글 독거미 여왕, 메사 모래뱀, 돌 바위 거인, 맹그로브 늪 악어왕, 얼음 대설인.</li><li><b>섬 하나마다 보스가 하나</b> 있다. 시작섬, 마을섬, 해적섬을 뺀 섬 모두에 있어서 보통 27곳이다. 마을섬은 숲섬 중 하나라 숲섬 보스(늑대왕)는 보통 3곳이고, 해적섬이 어느 종류인지에 따라 그 종류 보스도 하나 줄어든다.</li><li>플레이어가 섬 중심을 기준으로 타원 안쪽(가로·세로를 그 섬 반지름으로 나눈 값의 제곱합이 0.3 미만, 즉 반지름의 약 55% 안)에 들어서고, 그 섬에 살아 있는 보스가 없고, 재등장 대기가 끝났으면 보스가 생긴다.</li><li>생기는 자리는 섬 중심에서 시작해 반지름 0, 20, 40…220픽셀(세로는 0.7배) 고리를 12방향씩 돌며 처음 찾은 걸을 수 있는 칸이다(용암 칸은 건너뛴다). 그래서 보스는 섬 중심 가까이에서 나온다.</li><li>쓰러뜨리면 2일 뒤 다시 나온다. 보스는 자기 유물 조각 1개와 보스 전용 드롭, 보물 목록을 떨어뜨린다.</li><li>신호기로 우주선을 부르면(호출 60초가 끝나 착륙하기 시작할 때) 보스가 없는 모든 섬에서 보스가 한꺼번에 깨어난다.</li><li>던전 5층 보스는 바위 거인·불꽃 거인·대설인·독거미 여왕 중 하나(월드 시드로 고정)이고, 하늘 수호자는 하늘 요새 옥좌의 방에만 있다. 공허의 군주는 의식이 끝난 자리에 나온다.</li></ul><h2>일반 몬스터가 생기는 규칙</h2><ul><li>8~14초마다 한 번, 접속한 플레이어 중 한 명을 무작위로 골라 그 사람이 선 땅의 종류에 맞는 몬스터 한 마리를 만든다.</li><li>이미 있는 일반 몬스터(보스·던전 제외)가 상한 이상이면 만들지 않는다. 상한은 시작섬·숲섬이 min(6, 2+인원), 그 밖의 섬이 min(5, 2+인원)이다. 혼자 하면 3마리이다.</li><li>생기는 자리는 플레이어에서 70~140픽셀 떨어진, 같은 땅 종류의 걸을 수 있는 칸이고, 다른 플레이어와도 55픽셀 이상 떨어져야 한다. 14번 시도해서 안 되면 그 차례는 건너뛴다.</li><li>마을섬에는 안 생기고, 공허 랜턴 반경 140 안에서도 안 생긴다. 해적섬에서는 해적만, 그 밖의 섬에서는 해적이 안 나온다.</li><li>땅 종류별 목록: 시작섬 밤 슬라임 / 숲섬 낮 35% 늑대·밤 70% 늑대 30% 슬라임 / 사막 전갈 / 화산 불의 정령 / 정글 거미 / 메사 뱀 / 돌섬 골렘 / 맹그로브 악어 / 얼음 설인. 낮에 시작섬에서는 아무것도 안 나오고, 숲섬 낮에는 65% 확률로 그 차례가 비어 있다.</li><li>정예는 12%의 확률로 섞이고 체력이 2.5배이다.</li><li>습격: 밤에는 1초마다 플레이어마다 0.008% 확률로 습격이 일어나 그 땅의 몬스터 8마리가 한꺼번에 나온다. 습격 후 20초 동안 정예 확률이 30%이다.</li></ul><h2>동물이 생기는 규칙</h2><ul><li>종류마다 한 번에 있을 수 있는 수가 정해져 있고(인원이 늘면 1명당 +2), 플레이어에서 140~290 떨어진 칸에 생기며 다른 플레이어와 100 이상 떨어져야 한다. 바닷가(해수면에 아주 가까운 땅)와 너무 높은 산꼭대기(펭귄은 그보다 높은 곳까지)에는 생기지 않는다.</li><li>닭(최대 7)·소(4)·새(5)는 땅 종류 제한이 없다. 펭귄(7)은 얼음섬에만 산다.</li><li>섬마다 사는 동물: 시작섬 토끼(6), 숲섬 사슴(4), 사막섬 낙타(3), 화산섬 불도마뱀(5), 정글섬 앵무새(5), 메사섬 아르마딜로(4), 돌섬 산양(5), 맹그로브섬 개구리(6). 괄호는 최대 수이다.</li><li>섬 동물의 드롭(확률이 없는 것은 반드시 나온다): 토끼 생고기 1, 가죽 1(50%) / 사슴 생고기 2, 가죽 1, 뼈 1(40%) / 낙타 가죽 2, 생고기 1, 선인장 섬유 2(80%) / 불도마뱀 잿가루 1~2, 생고기 1(70%) / 앵무새 깃털 1~3 / 아르마딜로 가죽 2, 뼈 1(70%) / 산양 생고기 1, 가죽 1, 뼈 1(50%) / 개구리 생고기 1, 맹그로브 뿌리 1(50%).</li></ul><h2>밤바다의 유령선</h2><ul><li>밤에만 나오고, 그날 이미 나왔거나 살아 있는 유령선이 있으면 안 나온다. 월드 시드와 날짜로 하루에 55%의 확률로 정해진다.</li><li>플레이어에서 200~310 떨어진 헤엄칠 수 있는 바다 칸에 생기고, 가장 가까운 플레이어에서 1000 넘게 멀어지면 사라진다. 체력 110.</li><li>쓰러뜨리면 수정 2~3, 금 주괴 2~4, 진주 1~3과 보물 목록이 나온다. 진주를 얻는 가장 확실한 길이다(암초 상자에도 진주가 있다).</li></ul><h2>던전·하늘 요새에서 생기는 몬스터</h2><ul><li>던전은 5층이고 한 층이 40 × 40칸이다. 층마다 몬스터 목록이 정해져 있다: 1층 거미·뱀 / 2층 거미·뱀·늑대 / 3층 늑대·골렘·전갈 / 4층 골렘·불의 정령·설인 / 5층 골렘·불의 정령·악어·설인.</li><li>해저층은 악어·해적·뱀, 하늘 요새는 불의 정령·골렘·설인·늑대이다.</li><li>층의 몬스터 체력은 1 + 0.22 × (층 − 1)배이다(해저층은 3층, 하늘 요새는 5층 값으로 계산). 정예는 10% + 5% × 층이다.</li><li>Deep Void에서는 강화 슬라임 45%, 공허 늑대 25%, 공허 거미 20%, 공허 골렘 10%가 나오고, 성 1곳(최대 10마리)과 미로 2곳(61×61칸 최대 7마리, 45×45칸 최대 5마리)의 안쪽에서만 공허 기사·추적자·수확자가 나온다. Deep Void에는 동물이 없다.</li></ul>
+    <div class="pn"><a href="/wiki/p/beaconfall/bosses/">← 보스 공략</a><a href="/wiki/p/beaconfall/dungeon/">지하 던전 →</a></div>
+    <p class="crumb"><a href="/wiki/#beaconfall/spawn-rules">대화형 위키에서 열기 (고치기 · 번역 · 기록)</a></p>
+  </main>
+  <footer class="foot">
+    <span>Created by Frenchfries777 · <a href="/">허브로 가기</a> · <a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">문의</a></span>
+    <span class="ff-copy">© 2026 Frenchfries777 · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></span>
+  </footer>
+</div>
+</body>
+</html>

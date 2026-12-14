@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="copyright" content="© 2026 Frenchfries777. CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/)">
+<title>오류가 났을 때 - Beaconfall 위키 · Frenchfries777</title>
+<meta name="description" content="모드를 올리거나 검사할 때 문법이 틀리면 몇 번째 줄이 왜 틀렸는지 알려 준다. 메시지는 영어로 나온다.">
+<link rel="canonical" href="https://frenchfries777.com/wiki/p/beaconfall/bs-errors/">
+<meta property="og:title" content="오류가 났을 때 - Beaconfall 위키 · Frenchfries777"><meta property="og:description" content="모드를 올리거나 검사할 때 문법이 틀리면 몇 번째 줄이 왜 틀렸는지 알려 준다. 메시지는 영어로 나온다."><meta property="og:type" content="article"><meta property="og:url" content="https://frenchfries777.com/wiki/p/beaconfall/bs-errors/"><meta property="og:site_name" content="Frenchfries777">
+<meta name="theme-color" content="#0e0e0e">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/store/theme.js?v=1"></script>
+<link rel="stylesheet" href="/store/store.css?v=2">
+<style>.info{border-collapse:collapse;margin:0 0 14px}.info th{text-align:left;padding:4px 14px 4px 0;color:var(--dim,#a39c8c);vertical-align:top}.info td{padding:4px 0}pre{overflow:auto;padding:12px;border-radius:10px;background:rgba(127,127,127,.12)}.wl{columns:2 260px;gap:24px}.wl a{display:block;margin:2px 0}.crumb{font-size:14px;opacity:.8}.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="/"><img src="/favicon.svg" alt="" width="30" height="30"><span>FRENCHFRIES<b>777</b></span></a>
+    <nav class="nav"><a href="/">Hub</a><a href="/games/">Games</a><a href="/educations/">Educations</a><a href="/tools/">Tools</a><a href="/wiki/p/">Wiki</a></nav>
+  </header>
+  <main>
+    <p class="crumb"><a href="/wiki/p/">위키</a> › Beaconfall</p>
+    <h1>오류가 났을 때</h1>
+    <table class="info"><tr><th>분류</th><td>모드 / 문법 안내</td></tr><tr><th>모양</th><td>오류 메시지 읽는 법</td></tr><tr><th>같이 보기</th><td><b>BeaconScript 기본 문법</b></td></tr></table><p>모드를 올리거나 검사할 때 문법이 틀리면 <b>몇 번째 줄</b>이 왜 틀렸는지 알려 준다. 메시지는 영어로 나온다.</p><h2>많이 보는 오류</h2><ul><li><code>unknown item &#x27;X&#x27;. Did you mean &#x27;Y&#x27;?</code> 아이템 이름이 없다. 철자를 고치거나 한글 이름을 쓴다.</li><li><code>unknown monster &#x27;X&#x27;</code> 몬스터 이름이 틀렸다. <code>slime</code>, <code>wolf</code>, <code>scorpion</code>, <code>spirit</code>, <code>spider</code>, <code>snake</code>, <code>golem</code>, <code>croc</code>, <code>yeti</code>와 보스(<code>bwolf</code>, <code>bscorp</code>, <code>bmagma</code>, <code>bspider</code>, <code>bsnake</code>, <code>bgolem</code>, <code>bcroc</code>, <code>byeti</code>)를 쓴다.</li><li><code>this line should not be indented</code> 이벤트 줄이나 <code>define</code>, <code>defined window</code>는 맨 왼쪽에 써야 한다.</li><li><code>indent does not match the line above</code> 같은 묶음 안의 줄은 들여쓰기 칸 수가 같아야 한다.</li><li><code>nothing is written under this line</code> <code>:</code>로 끝난 줄 아래에 내용이 없다.</li><li><code>else has to come right under an if, with the same indent</code> <code>else</code>가 <code>if</code> 바로 밑에 같은 들여쓰기로 붙어 있지 않다.</li><li><code>write variables in braces</code> 변수를 <code>variable {이름}</code>처럼 중괄호로 감싸지 않았다.</li><li><code>unknown key &#x27;X&#x27;</code> 키 이름이 틀렸다. <code>A</code>~<code>Z</code>, <code>0</code>~<code>9</code>, <code>F1</code>~<code>F12</code>, <code>Space</code>, <code>Control</code>(<code>Ctrl</code>)을 쓴다.</li><li><code>unknown event &#x27;X&#x27;</code> 이벤트 이름이 틀렸다. 가까운 이름을 알려 준다.</li><li><code>I don&#x27;t understand &#x27;X&#x27;</code> 이 줄은 아무 명령과도 맞지 않는다. 철자와 따옴표를 확인한다.</li><li><code>blocks are nested too deep</code> 들여쓴 묶음이 12겹을 넘었다.</li></ul><h2>옛날 문법</h2><p>다음은 더 이상 쓰이지 않고 오류가 난다.</p><ul><li>한 줄에 쓰던 옛 <code>define item</code> 문법 : 속성은 <code>weapon:</code>, <code>place:</code>, <code>tool:</code>, <code>spawn:</code> 묶음으로 쓴다.</li><li>이벤트 안에서 창을 정의하는 방식 : <code>defined window</code>를 맨 위에 쓰고 <code>open window &quot;이름&quot;</code>으로 연다.</li></ul><h2>검사 도구</h2><p><b>Fry Code</b>의 BeaconScript 검사는 같은 규칙으로 올리기 전에 오류를 찾아 준다. 올릴 때 나오는 오류가 낯설면 줄 번호의 줄만 다시 읽어 보면 대부분 해결된다.</p><h2>그래도 안 될 때</h2><ul><li>모드는 올렸는데 아무 일도 안 일어난다 : 이벤트 줄 이름이 맞는지(<code>on mine</code>인지 <code>on chop</code>인지), 월드를 바꾸는 명령이 호스트 화면에서 실행되는지, <code>on world generate</code>는 새 월드에서만 도는지를 확인한다.</li><li>값이 <code>0</code>으로 나온다 : 변수에 값을 넣기 전이거나 이름이 다르다. 월드 변수 <code>{x}</code>와 지역 변수 <code>{_x_}</code>는 서로 다른 변수이다.</li></ul>
+    <div class="pn"><a href="/wiki/p/beaconfall/bs-examples/">← 자주 쓰는 예제</a><a href="/wiki/p/beaconfall/release-dates/">출시일 →</a></div>
+    <p class="crumb"><a href="/wiki/#beaconfall/bs-errors">대화형 위키에서 열기 (고치기 · 번역 · 기록)</a></p>
+  </main>
+  <footer class="foot">
+    <span>Created by Frenchfries777 · <a href="/">허브로 가기</a> · <a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">문의</a></span>
+    <span class="ff-copy">© 2026 Frenchfries777 · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></span>
+  </footer>
+</div>
+</body>
+</html>
