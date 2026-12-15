@@ -1,0 +1,32 @@
+name: hub-content-automerge
+
+# 매일 자정 hub-content.json 동기화 PR 을 사람 승인 없이 자동으로 머지한다.
+# 제목이 "hub-content.json 동기화" 이고 바뀐 파일이 hub-content.json 뿐이며
+# no-session-link 검사가 통과한 PR 만 대상이다.
+on:
+  workflow_run:
+    workflows: [session-link-guard]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  merge:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const prs = context.payload.workflow_run.pull_requests || [];
+            for (const p of prs) {
+              const { data: pr } = await github.rest.pulls.get({ ...context.repo, pull_number: p.number });
+              if (pr.state !== 'open' || pr.draft || pr.title.trim() !== 'hub-content.json 동기화') continue;
+              if (pr.head.sha !== context.payload.workflow_run.head_sha) continue;
+              const files = await github.paginate(github.rest.pulls.listFiles, { ...context.repo, pull_number: p.number, per_page: 100 });
+              if (!files.length || !files.every(f => f.filename === 'hub-content.json')) { core.info('#' + p.number + ': other files, skipped'); continue; }
+              await github.rest.pulls.merge({ ...context.repo, pull_number: p.number, merge_method: 'squash' });
+              core.info('merged #' + p.number);
+            }
