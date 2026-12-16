@@ -1,6 +1,7 @@
 name: hub-content-sync
 
-# 매일 자정(KST) 사람 없이 ai/hub-content.json 을 사이트와 맞추고, 바뀌면 main 에 바로 커밋한다.
+# 매일 자정(KST) 사람 없이 ai/hub-content.json 을 사이트와 맞추고, 바뀌면 PR 을 열고, 검사(no-session-link)가 통과하면 hub-content-automerge 가 머지한다.
+# main 은 보호되어 있어 PR 로만 들어간다. PR 이 검사 워크플로를 돌리려면 기본 토큰이 아니라 개인 토큰(시크릿 HUB_SYNC_TOKEN)으로 PR 을 열어야 한다.
 on:
   schedule:
     - cron: '0 15 * * *'   # 15:00 UTC = 00:00 KST
@@ -8,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: hub-content-sync
@@ -22,14 +24,24 @@ jobs:
           ref: main
       - name: 동기화 실행
         run: python3 ai/update_hub_content.py
-      - name: 바뀌면 커밋
+      - name: 바뀌면 PR 열기
+        env:
+          GH_TOKEN: ${{ secrets.HUB_SYNC_TOKEN }}
         run: |
           if git diff --quiet -- ai/hub-content.json; then
             echo "차이 없음"
             exit 0
           fi
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::시크릿 HUB_SYNC_TOKEN 이 없어 PR 을 열 수 없어요"
+            exit 1
+          fi
+          D=$(TZ=Asia/Seoul date +%F)
+          B="auto/hub-content-$D"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$B"
           git add ai/hub-content.json
-          git commit -m "hub-content.json 동기화 ($(TZ=Asia/Seoul date +%F))"
-          git push origin HEAD:main
+          git commit -m "hub-content.json 동기화 ($D)"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" "$B"
+          gh api repos/${{ github.repository }}/pulls -f title="hub-content.json 동기화" -f head="$B" -f base=main -f body="사이트와 맞춘 ai/hub-content.json 자동 동기화예요." --jq .html_url
