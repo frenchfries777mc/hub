@@ -1,0 +1,35 @@
+name: hub-content-sync
+
+# 매일 자정(KST) 사람 없이 ai/hub-content.json 을 사이트와 맞추고, 바뀌면 main 에 바로 커밋한다.
+on:
+  schedule:
+    - cron: '0 15 * * *'   # 15:00 UTC = 00:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hub-content-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 동기화 실행
+        run: python3 ai/update_hub_content.py
+      - name: 바뀌면 커밋
+        run: |
+          if git diff --quiet -- ai/hub-content.json; then
+            echo "차이 없음"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ai/hub-content.json
+          git commit -m "hub-content.json 동기화 ($(TZ=Asia/Seoul date +%F))"
+          git push origin HEAD:main
