@@ -143,12 +143,12 @@ footer{color:var(--dim);font-size:12px;text-align:center}
     var r=el('div','row'); r.appendChild(cp); r.appendChild(dl); body.appendChild(r); body.appendChild(done);
   }
 
-  /* 한 번 인증한 브라우저는 30일 동안 Taloric 로그인 때 다시 묻지 않아요. 여기서 모두 풀 수 있어요 */
+  /* 한 번 인증한 브라우저는 Taloric 로그인 때 다시 묻지 않아요. 여기서 모두 풀 수 있어요 */
   function trustBox(){
     var m2=el('div','msg'), b0=el('button','g','인증한 브라우저 모두 해제');
     b0.onclick=async function(){ b0.disabled=true; m2.className='msg'; m2.textContent=''; var r=await sb.rpc('ff_tal_trust_clear'); if(r.error){ m2.textContent=why(r.error); b0.disabled=false; return; } try{ localStorage.removeItem('ff_tal_tr'); }catch(e){} m2.className='msg ok'; m2.textContent='해제했어요. 다음 로그인부터 다시 인증해요.'; };
     var body=el('div'); body.style.cssText='display:flex;flex-direction:column;gap:8px'; body.appendChild(b0); body.appendChild(m2);
-    return box(el('h2','','인증한 브라우저'),el('p','','Taloric에 한 번 인증한 브라우저는 30일 동안 다시 묻지 않아요. 기기를 잃어버렸으면 여기서 모두 해제하세요.'),body);
+    return box(el('h2','','인증한 브라우저'),el('p','','Taloric에 한 번 인증한 브라우저는 다시 묻지 않아요. 기기를 잃어버렸거나 다시 묻게 하려면 여기서 모두 해제하세요.'),body);
   }
   function offBox(){
     if(!S.enabled) return null;
