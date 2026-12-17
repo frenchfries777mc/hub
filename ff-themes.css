@@ -11,3 +11,11 @@ html[data-ff-theme=light] .hA-eb .l{color:#1c1405}
 /* games, tools and educations front pages: the hero pictures and videos are dark game art, so on white the whole layer sits lighter behind the dark title */
 html[data-ff-theme=light] .hero-bg{opacity:.55}
 @media(max-width:640px){html[data-ff-theme=light] .hero-bg{opacity:.25}}
+
+/* settings, profile, patchnotes, music: the pixel-art picture behind the page header keeps its dark look in the light theme (the generated light theme turned its dark cover into a white one and washed the picture out). The header text that sits on the picture stays light; the cards below keep the light theme. */
+html:root[data-ff-theme=light]{--ffl-bg-0e0e0e1a:rgba(14,14,14,.1);--ffl-bg-0e0e0ecc:rgba(14,14,14,.8);--ffl-bg-0e0e0ec7:rgba(14,14,14,.78)}
+html[data-ff-theme=light] div[style*="padding:70px 0 34px"] h1,html[data-ff-theme=light] div[style*="padding:70px 0 34px"] p{color:#fff!important}
+html[data-ff-theme=light] div[style*="padding:70px 0 34px"] span{color:#ffd54a!important}
+html[data-ff-theme=light] .mu-h{color:#fff!important}
+html[data-ff-theme=light] .favBar button,html[data-ff-theme=light] #bar button.chip:not(.on),html[data-ff-theme=light] #q{background-color:rgba(250,250,250,.92)!important}
+html[data-ff-theme=light] #list>.day{color:#ffd54a!important}
