@@ -102,6 +102,7 @@ def build():
     # ---------- pages
     DROP={'prototypes/ironline-web','prototypes/resonance','prototypes/ffscript'}
     def page(repo,path,id_,cat,title,url,cap=3500):
+        if not os.path.exists(H+repo+'/'+path): return   # 사이트에서 없어진 페이지는 건너뛰어요
         ti,de,tx=extract(H+repo+'/'+path); body=clean(tx,cap)
         ds=de
         t=(ds+'\n' if ds and ds not in body else '')+body
