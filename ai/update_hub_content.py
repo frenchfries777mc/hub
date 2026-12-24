@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """hub-content.json 을 사이트(각 저장소 main)와 맞춰요.
 쓰는 법:  python3 ai/update_hub_content.py [--check]
- - 허브, games, educations, tools, prototypes 저장소의 main 을 새로 받아서 항목을 다시 만들고,
+ - 허브, games, educations, tools, prototypes, chat 저장소의 main 을 새로 받아서 항목을 다시 만들고,
    ai/hub-content.json 과 항목별로 비교해 바뀐 것만 고쳐요 (바뀐 항목은 날짜를 오늘로, 없어진 항목은 지우고, 새 항목은 더해요).
  - 사이트가 기준이에요: 사이트와 다르면 파일을 사이트에 맞춰요.
  - --check 이면 파일을 쓰지 않고 차이만 보여 줘요.
@@ -213,6 +213,14 @@ def build():
         hist('history/game/dummyparty','게임','Dummy Party',BASE+'/patchnotes/#dummyparty',dn)
     except Exception: pass
     hist('history/site/games','사이트 안내','Games 사이트',BASE+'/games/',jnotes('games/patchnotes.json'))
+    # 챗 사이트: 패치노트 파일이 없어서 chat 저장소 main 의 최근 변경 기록(커밋 제목)을 변천사로 써요
+    try:
+        lg=subprocess.run(['git','-C',H+'chat','log','-40','--format=%ad|%s','--date=format:%Y-%m-%d'],capture_output=True,text=True,check=True).stdout.splitlines()
+        cn=[{'date':a.split('|',1)[0],'title':re.sub(r'\s*\(#\d+\)\s*$','',a.split('|',1)[1]).strip(),'items':[]} for a in lg if '|' in a]
+        cn=[n for n in cn if 'claude.ai' not in n['title']]
+        hist('history/site/chat','사이트 안내','챗 사이트',CHAT+'/',cn)
+    except Exception: pass
+    add('site/chat','사이트 안내','챗',CHAT+'/',extract(H+'chat/index.html')[1],TODAY)
     for t,n in [('site','Tools 사이트'),('python','Fry Code'),('blocks','Fry Blocks'),('sheet','Fry Sheet'),('docs','Fry Docs'),('slides','Fry Slides'),('draw','Fry Draw'),('lab','Fry Lab'),('score','Fry Score'),('video','Fry Video'),('ai','FF777 AI')]:
         hist('history/tools/'+t,'사이트 안내',n,BASE+'/tools/patchnotes/#'+t,jnotes('tools/patchnotes/%s.json'%t))
 
@@ -220,10 +228,11 @@ def build():
 
 BASE='https://frenchfries777.com'
 OWN='frenchfries777mc'
+CHAT='https://chat.frenchfries777.com'
 def clone_all(work):
-    for r in ['hub','games','educations','tools','prototypes']:
+    for r in ['hub','games','educations','tools','prototypes','chat']:
         d=os.path.join(work,r)
-        subprocess.run(['git','clone','-q','--depth','1','https://github.com/%s/%s.git'%(OWN,r),d],check=True)
+        subprocess.run(['git','clone','-q','--depth','80' if r=='chat' else '1','https://github.com/%s/%s.git'%(OWN,r),d],check=True)
     return work+'/'
 def key(x): return (x['id'],x['lang'])
 def main():
