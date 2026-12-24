@@ -66,6 +66,26 @@ def build():
         for l,t in tr.items():
             x=t.get(key)
             if x and x.get('b'): add('wiki/%s@%s'%(key,l),'위키',x.get('t') or p['title'],url,x['b'],d,l)
+    # ---------- 추가 캐릭터 문서는 지금(최신) 버전에서 새로 들어온 캐릭터만 남겨요 (오너 요청 12-24)
+    try:
+        vj=json.load(open(H+'games/stickseum/versions.json',encoding='utf-8'))
+        sm=next((l for l in vj['versions'][0]['summary'].split('\n') if l.startswith('새 캐릭터')),'')
+        n=len([x for x in re.split(r'[·,、]',sm[len('새 캐릭터'):]) if x.strip()])
+    except Exception: n=0
+    if n:
+        for it in items:
+            if not it['id'].startswith('wiki/stickseum/new-characters'): continue
+            parts=re.split(r'(?m)^(?=## )',it['text'])
+            if len(parts)-1<=n: continue
+            head,secs=parts[0],parts[1:][-n:]
+            hl=head.split('\n')
+            for i,l in enumerate(hl):
+                if l.startswith(':: ') and ' = ' in l and i==0:
+                    k,v=l.split(' = ',1); hl[i]=k+' = '+', '.join([x.strip() for x in re.split(r'[,、]',v) if x.strip()][-n:]) if ',' in v else k+' = '+'、'.join([x.strip() for x in v.split('、') if x.strip()][-n:])
+            hl=[l for l in hl if l.startswith('::') or not l.strip()]
+            hl=[re.sub(r'\s*[（(][^）)]*18\.5[^）)]*[）)]','',l) for l in hl]   # 크레온 1세 쿨타임 설명은 4명에 해당 없음
+            it['text']=('\n'.join(hl).strip()+'\n\n'+''.join(secs)).strip()
+            it['title']=re.sub(r'9',str(n),it['title'],count=1)
     # ---------- cards (programs)
     def cards(repo,file,cat_of,base_url,dirmap):
         s=open(H+repo+'/'+file,encoding='utf-8').read(); d=gdate(repo,file)
