@@ -220,7 +220,12 @@ def build():
         cn=[n for n in cn if 'claude.ai' not in n['title']]
         hist('history/site/chat','사이트 안내','챗 사이트',CHAT+'/',cn)
     except Exception: pass
-    add('site/chat','사이트 안내','챗',CHAT+'/',extract(H+'chat/index.html')[1],TODAY)
+    # 챗 소개: 챗 화면은 자바스크립트로 그려져서, 사이트 안의 챗 위키 글(채팅, 채팅 이모티콘)을 그대로 이어 붙여요
+    ct=[extract(H+'chat/index.html')[1]]
+    for sl in ('chat','chat-emotes'):
+        w=next((q for q in pages if q['game']=='account' and q['slug']==sl),None)
+        if w: ct.append('# '+w['title']+'\n'+w['body'])
+    add('site/chat','사이트 안내','챗 (chat.frenchfries777.com)',CHAT+'/','\n\n'.join(ct)[:12000],TODAY)
     for t,n in [('site','Tools 사이트'),('python','Fry Code'),('blocks','Fry Blocks'),('sheet','Fry Sheet'),('docs','Fry Docs'),('slides','Fry Slides'),('draw','Fry Draw'),('lab','Fry Lab'),('score','Fry Score'),('video','Fry Video'),('ai','FF777 AI')]:
         hist('history/tools/'+t,'사이트 안내',n,BASE+'/tools/patchnotes/#'+t,jnotes('tools/patchnotes/%s.json'%t))
 
