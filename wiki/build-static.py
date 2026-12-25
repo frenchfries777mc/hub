@@ -57,6 +57,14 @@ def render(text):
         box = '<table class="info">' + ''.join('<tr><th>%s</th><td>%s</td></tr>' % (inl(k), inl(v)) for k, v in rows) + '</table>'
     box += ''.join('<img src="/wiki/%s" alt="" loading="lazy" style="max-width:320px;height:auto;border-radius:10px">' % p for p in pics)
     return box + ''.join(out)
+def snip(body,n=260):
+    t=[]
+    for l in str(body).replace('\r','').split('\n'):
+        l=l.strip()
+        if not l or re.match(r'^::|^```|^!img',l): continue
+        l=re.sub(r'\*\*|^#{2,3}\s+|^[-•]\s+|^\d+[.)]\s+','',l); t.append(l)
+        if sum(map(len,t))>n: break
+    r=' '.join(t); return r[:n]+('…' if len(r)>n else '')
 def desc(body):
     for l in str(body).replace('\r', '').split('\n'):
         l = l.strip()
@@ -112,7 +120,13 @@ def main():
     for g, gname in NAMES:
         ps = by.get(g, [])
         if not ps: continue
-        idx.append('<h2>%s</h2><div class="wl">%s</div>' % (esc(gname), ''.join('<a href="/wiki/p/%s/%s/">%s</a>' % (g, p['slug'], esc(p['title'])) for p in ps)))
+        ov = HEAD % dict(title=esc('%s 위키 문서 모음 - Frenchfries777' % gname), desc=esc('%s 의 캐릭터, 규칙, 조작법, 공략 문서 %d개를 글로 모았어요.' % (gname, len(ps))), path='/wiki/p/%s/' % g)
+        ov += '    <p class="crumb"><a href="/wiki/p/">위키</a> › %s</p>\n    <h1>%s 위키 문서 모음</h1>\n    <p class="lead">%s 문서 %d개예요. 제목을 누르면 전체 글을 읽어요.</p>\n' % (esc(gname), esc(gname), esc(gname), len(ps))
+        for p in ps:
+            ov += '    <h2><a href="/wiki/p/%s/%s/">%s</a></h2>\n    <p>%s</p>\n' % (g, p['slug'], esc(p['title']), esc(snip(p['body'])))
+        write(os.path.join(OUT, g, 'index.html'), ov + FOOT)
+        idx.append('<h2><a href="/wiki/p/%s/">%s</a></h2><div class="wl">%s</div>' % (g, esc(gname), ''.join('<a href="/wiki/p/%s/%s/">%s</a>' % (g, p['slug'], esc(p['title'])) for p in ps)))
+        _unused = ('<h2>%s</h2><div class="wl">%s</div>' % (esc(gname), ''.join('<a href="/wiki/p/%s/%s/">%s</a>' % (g, p['slug'], esc(p['title'])) for p in ps)))
         for i, p in enumerate(ps):
             path = '/wiki/p/%s/%s/' % (g, p['slug'])
             d = desc(p['body']) or ('%s 위키 문서' % gname)
