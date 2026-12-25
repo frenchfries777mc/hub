@@ -75,6 +75,8 @@ HEAD = '''<!DOCTYPE html>
 <link rel="canonical" href="https://frenchfries777.com%(path)s">
 <meta property="og:title" content="%(title)s"><meta property="og:description" content="%(desc)s"><meta property="og:type" content="article"><meta property="og:url" content="https://frenchfries777.com%(path)s"><meta property="og:site_name" content="Frenchfries777">
 <meta name="theme-color" content="#0e0e0e">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7437884243343500"
+     crossorigin="anonymous"></script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script src="/store/theme.js?v=1"></script>
 <link rel="stylesheet" href="/store/store.css?v=2">
