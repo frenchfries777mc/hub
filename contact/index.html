@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="copyright" content="© 2026 Frenchfries777. CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/)">
 <title>문의 - Frenchfries777</title>
-<meta name="description" content="버그 제보, 제안, 계정과 개인정보 문의, 저작권 문의를 어디로 보내면 되는지 안내해요.">
+<meta name="description" content="버그 제보, 제안, 계정과 개인정보 문의, 저작권 문의를 바로 적어서 보낼 수 있어요.">
 <link rel="canonical" href="https://frenchfries777.com/contact/">
-<meta property="og:title" content="문의 - Frenchfries777"><meta property="og:description" content="버그 제보, 제안, 계정과 개인정보 문의, 저작권 문의를 어디로 보내면 되는지 안내해요."><meta property="og:type" content="article"><meta property="og:url" content="https://frenchfries777.com/contact/"><meta property="og:site_name" content="Frenchfries777">
+<meta property="og:title" content="문의 - Frenchfries777"><meta property="og:description" content="버그 제보, 제안, 계정과 개인정보 문의, 저작권 문의를 바로 적어서 보낼 수 있어요."><meta property="og:type" content="article"><meta property="og:url" content="https://frenchfries777.com/contact/"><meta property="og:site_name" content="Frenchfries777">
 <meta name="theme-color" content="#0e0e0e">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7437884243343500"
      crossorigin="anonymous"></script>
@@ -24,7 +24,40 @@
   </header>
   <main>
     <h1>문의</h1>
-    <p class="lead">Frenchfries777에 하고 싶은 말이 있으면 아래에서 가장 알맞은 곳을 골라 주세요.</p>
+    <p class="lead">Frenchfries777에 하고 싶은 말을 아래에 적어서 보내 주세요. 로그인하지 않아도 보낼 수 있어요.</p>
+    <form id="inqForm" class="inq" novalidate>
+      <label for="inqKind">무슨 문의예요?</label>
+      <select id="inqKind"><option>버그 제보</option><option>제안</option><option>계정 · 개인정보</option><option>저작권 · 사용 허락</option><option>기타</option></select>
+      <label for="inqMsg">내용</label>
+      <textarea id="inqMsg" rows="7" maxlength="2000" placeholder="어떤 게임이나 페이지에서, 어떤 기기와 브라우저로, 무엇을 했을 때 어떻게 됐는지 적어 주면 고치기 쉬워요."></textarea>
+      <label for="inqReply">답장 받을 곳 (선택)</label>
+      <input id="inqReply" type="text" maxlength="120" placeholder="이메일 주소나 닉네임" autocomplete="off">
+      <input id="inqHp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <div class="inqRow"><button type="submit" id="inqGo">보내기</button><span id="inqMsgOut" role="status"></span></div>
+    </form>
+    <style>.inq{display:flex;flex-direction:column;gap:6px;max-width:640px;margin:6px 0 22px}.inq label{font-weight:700;margin-top:8px}.inq select,.inq textarea,.inq input[type=text]{font:inherit;color:inherit;background:rgba(127,127,127,.12);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:10px 12px;width:100%;box-sizing:border-box}.inq textarea{resize:vertical;min-height:140px}.inq select option{color:#111}.inqRow{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}.inq button{font:inherit;font-weight:800;border:0;border-radius:10px;padding:11px 26px;background:#ffd54a;color:#1c1405;cursor:pointer}.inq button:disabled{opacity:.6;cursor:default}#inqMsgOut{font-size:14px}#inqMsgOut.ok{color:#5fd08a}#inqMsgOut.er{color:#ff7a6a}</style>
+    <script>
+    (function(){
+      var U='https://kebsbuvuutilitwlvxzv.supabase.co/rest/v1/ff_inquiries',K='sb_publishable_4Egu0zm3p6cxWGvP_-GlIw_mlCpO1Nf';
+      var f=document.getElementById('inqForm'),out=document.getElementById('inqMsgOut'),go=document.getElementById('inqGo');
+      function say(t,c){out.textContent=t;out.className=c||'';}
+      f.addEventListener('submit',function(e){
+        e.preventDefault();
+        var msg=document.getElementById('inqMsg').value.trim();
+        if(document.getElementById('inqHp').value){say('보냈어요. 고마워요.','ok');return;}
+        if(msg.length<5){say('내용을 5자 이상 적어 주세요.','er');return;}
+        go.disabled=true;say('보내는 중…');
+        var tok='';try{var k=Object.keys(localStorage).filter(function(x){return /^sb-.*-auth-token$/.test(x);})[0];if(k){var j=JSON.parse(localStorage.getItem(k)||'null');tok=(j&&(j.access_token||(j.currentSession&&j.currentSession.access_token)))||'';}}catch(x){}
+        fetch(U,{method:'POST',headers:{'apikey':K,'Authorization':'Bearer '+(tok||K),'Content-Type':'application/json','Prefer':'return=minimal'},
+          body:JSON.stringify({kind:document.getElementById('inqKind').value,message:msg,reply:document.getElementById('inqReply').value.trim()||null,page:location.href.slice(0,200),ua:(navigator.userAgent||'').slice(0,200)})})
+        .then(function(r){
+          if(r.ok){f.reset();say('보냈어요. 고마워요.','ok');return;}
+          return r.text().then(function(t){say(/too many|rate/i.test(t)?'지금 문의가 몰렸어요. 잠시 뒤에 다시 보내 주세요.':(/does not exist|schema cache|PGRST20/i.test(t)?'문의 받는 곳이 아직 준비되지 않았어요.':'보내지 못했어요. 잠시 뒤에 다시 해 주세요.'),'er');});
+        }).catch(function(){say('인터넷 연결을 확인하고 다시 해 주세요.','er');}).then(function(){go.disabled=false;});
+      });
+    })();
+    </script>
+    <h2>다른 곳에 남기고 싶다면</h2>
     <h2>버그 제보 · 제안</h2>
     <p>어떤 게임이나 페이지에서, 어떤 기기와 브라우저로, 무엇을 했을 때 어떻게 됐는지 적어 주면 고치기 쉬워요. <a href="/community/">Community</a>의 의견 남기기나 채팅(<a href="https://chat.frenchfries777.com/">chat.frenchfries777.com</a>)에 올려 주세요.</p>
     <h2>계정 · 개인정보 문의</h2>
