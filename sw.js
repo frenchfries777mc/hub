@@ -15,19 +15,23 @@ self.addEventListener('install',function(){ self.skipWaiting(); });
 self.addEventListener('activate',function(e){ e.waitUntil(self.clients.claim()); });
 
 self.addEventListener('fetch',function(e){
-  var r=e.request; if(r.method!=='GET'){ e.respondWith(fetch(r)); return; }
-  var u; try{ u=new URL(r.url); }catch(x){ e.respondWith(fetch(r)); return; }
-  if(u.origin!==self.location.origin||u.pathname.indexOf('/games/')!==0){ e.respondWith(fetch(r)); return; }
+  var r=e.request;
+  /* 우리가 다룰 일이 없는 요청은 respondWith 를 부르지 않고 브라우저가 직접 받게 둬요 (Safari 에서 서비스 워커 fetch 가 "Load failed" 로 깨지던 원인) */
+  if(r.method!=='GET') return;
+  var u; try{ u=new URL(r.url); }catch(x){ return; }
+  if(u.origin!==self.location.origin||u.pathname.indexOf('/games/')!==0) return;
+  if(r.headers.has('range')) return;
+  if(SAVED!==null&&!SAVED.length) return;
   e.respondWith(loadSaved().then(function(list){
-    if(!list.length) return fetch(r);
-    var own=r.mode==='navigate'?Promise.resolve(gameOf(r.url)):(e.clientId?self.clients.get(e.clientId).then(function(c){ return c?gameOf(c.url):null; }):Promise.resolve(null));
+    if(!list.length) return fetch(r).catch(function(){ return fetch(r); });
+    var own=r.mode==='navigate'?Promise.resolve(gameOf(r.url)):(e.clientId?self.clients.get(e.clientId).then(function(c){ return c?gameOf(c.url):null; }).catch(function(){ return null; }):Promise.resolve(null));
     return own.then(function(g){
-      if(!g||list.indexOf(g)<0||r.headers.has('range')) return fetch(r);
+      if(!g||list.indexOf(g)<0) return fetch(r).catch(function(){ return fetch(r); });
       return fetch(r).then(function(res){
         if(res&&res.ok&&res.status===200){ var cp=res.clone(); caches.open(PRE+g).then(function(c){ return c.put(r,cp).then(function(){ return trim(c); }); }).catch(function(){}); }
         return res;
       },function(){
-        return caches.open(PRE+g).then(function(c){ return c.match(r,{ignoreSearch:r.mode==='navigate'}); }).then(function(hit){ return hit||Response.error(); });
+        return caches.open(PRE+g).then(function(c){ return c.match(r,{ignoreSearch:r.mode==='navigate'}); }).then(function(hit){ return hit||fetch(r); });
       });
     });
   }));
