@@ -12,7 +12,8 @@ function setSaved(list){ SAVED=list.slice(0,3);
 /* 게임하는 중에 받는 파일도 개수 상한(150개)을 넘으면 오래된 것부터 지워요 */
 function trim(c){ return c.keys().then(function(k){ var over=k.length-150; return over>0?Promise.all(k.slice(0,over).map(function(q){ return c.delete(q); })):0; }); }
 self.addEventListener('install',function(){ self.skipWaiting(); });
-self.addEventListener('activate',function(e){ e.waitUntil(self.clients.claim()); });
+/* 오프라인으로 저장한 게임이 없으면 서비스 워커가 할 일이 없으니 스스로 등록을 풀어요. 게임을 저장하면 다음 방문에 다시 등록돼요 */
+self.addEventListener('activate',function(e){ e.waitUntil(self.clients.claim().then(loadSaved).then(function(l){ if(!l.length) return self.registration.unregister(); }).catch(function(){})); });
 
 self.addEventListener('fetch',function(e){
   var r=e.request;
